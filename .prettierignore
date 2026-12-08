@@ -1,0 +1,10 @@
+node_modules
+.next
+src/generated
+prisma/migrations
+tests/visual-baseline
+public
+src/app/globals.css
+design
+tests/visual-baseline
+*.md

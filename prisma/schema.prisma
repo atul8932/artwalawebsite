@@ -1,0 +1,603 @@
+// Artwala Academy — database schema
+// All money is stored as integer paise. All timestamps are stored in UTC (timestamptz).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Enums ----------
+
+enum PlanCode {
+  BASIC
+  PRO
+}
+
+enum BatchStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  COMPLETED
+  CANCELLED
+}
+
+enum PriceTier {
+  FOUNDING
+  LAUNCH
+  REGULAR
+}
+
+enum LeadStatus {
+  NEW
+  CHECKOUT_STARTED
+  PAYMENT_PENDING
+  CONVERTED
+  ABANDONED
+}
+
+enum CheckoutStatus {
+  OPEN
+  ORDER_CREATED
+  COMPLETED
+  EXPIRED
+  FAILED
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CONVERTED
+  EXPIRED
+  RELEASED
+}
+
+enum OrderStatus {
+  CREATING
+  CREATED
+  ATTEMPTED
+  PAID
+  NEEDS_REVIEW
+  FAILED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum EnrollmentStatus {
+  CONFIRMED
+  REFUNDED
+  CANCELLED
+}
+
+enum ProvisioningStatus {
+  PENDING
+  PROVISIONED
+  FAILED
+  NOT_REQUIRED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum NotificationChannel {
+  EMAIL
+  WHATSAPP
+}
+
+enum NotificationStatus {
+  PENDING
+  PROCESSING
+  SENT // accepted by provider
+  DELIVERED // provider confirmed delivery
+  FAILED // will retry
+  DEAD // gave up after max attempts
+}
+
+enum WebhookStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+  IGNORED
+}
+
+enum ConsentType {
+  MARKETING
+  TERMS
+}
+
+enum ArtworkKind {
+  BEFORE_AFTER
+  MASTERPIECE
+}
+
+enum AdminRole {
+  OWNER
+  ADMIN
+  SUPPORT
+  VIEWER
+}
+
+// ---------- Catalogue ----------
+
+model Course {
+  id           String       @id @default(uuid()) @db.Uuid
+  slug         String       @unique
+  title        String
+  totalClasses Int
+  accessDays   Int          @default(90)
+  createdAt    DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime     @updatedAt @db.Timestamptz(3)
+  plans        CoursePlan[]
+  batches      Batch[]
+}
+
+model CoursePlan {
+  id        String   @id @default(uuid()) @db.Uuid
+  courseId  String   @db.Uuid
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  code      PlanCode
+  name      String
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([courseId, code])
+}
+
+model Batch {
+  id                   String           @id @default(uuid()) @db.Uuid
+  courseId             String           @db.Uuid
+  course               Course           @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  number               Int?
+  name                 String?
+  showNumber           Boolean          @default(false) // false → public label "Next Batch"
+  status               BatchStatus      @default(DRAFT)
+  enrollmentOpensAt    DateTime         @db.Timestamptz(3)
+  enrollmentClosesAt   DateTime         @db.Timestamptz(3)
+  startsAt             DateTime         @db.Timestamptz(3)
+  endsAt               DateTime?        @db.Timestamptz(3)
+  totalCapacity        Int              @default(200)
+  proCapacity          Int              @default(25)
+  proCountsTowardTotal Boolean          @default(true)
+  basicActive          Boolean          @default(true)
+  proActive            Boolean          @default(true)
+  accessDays           Int              @default(90)
+  reservationMinutes   Int              @default(20)
+  createdAt            DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime         @updatedAt @db.Timestamptz(3)
+  pricingRules         PricingRule[]
+  leads                Lead[]
+  checkoutSessions     CheckoutSession[]
+  reservations         SeatReservation[]
+  orders               Order[]
+  enrollments          Enrollment[]
+
+  @@unique([courseId, number])
+  @@index([status, enrollmentClosesAt])
+}
+
+model PricingRule {
+  id             String    @id @default(uuid()) @db.Uuid
+  batchId        String    @db.Uuid
+  batch          Batch     @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  plan           PlanCode
+  tier           PriceTier
+  amountPaise    Int
+  compareAtPaise Int?
+  startsAt       DateTime? @db.Timestamptz(3)
+  endsAt         DateTime? @db.Timestamptz(3)
+  seatLimit      Int? // e.g. founding price only for the first N seats
+  priority       Int       @default(0) // lower = checked first
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([batchId, plan, tier])
+  @@index([batchId, plan])
+}
+
+// ---------- People ----------
+
+model Student {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  phone       String       @unique // E.164 without + e.g. 919876543210
+  email       String
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+  enrollments Enrollment[]
+  leads       Lead[]
+  consents    ConsentRecord[]
+
+  @@index([email])
+}
+
+model Lead {
+  id               String            @id @default(uuid()) @db.Uuid
+  batchId          String?           @db.Uuid
+  batch            Batch?            @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  studentId        String?           @db.Uuid
+  student          Student?          @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  name             String
+  phone            String
+  email            String
+  plan             PlanCode
+  status           LeadStatus        @default(NEW)
+  marketingConsent Boolean           @default(false)
+  source           String?
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  utmContent       String?
+  utmTerm          String?
+  referrer         String?
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+  lastActivityAt   DateTime          @default(now()) @db.Timestamptz(3)
+  checkoutSessions CheckoutSession[]
+  consents         ConsentRecord[]
+
+  @@unique([batchId, phone])
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model ConsentRecord {
+  id          String      @id @default(uuid()) @db.Uuid
+  leadId      String?     @db.Uuid
+  lead        Lead?       @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  studentId   String?     @db.Uuid
+  student     Student?    @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  phone       String
+  type        ConsentType
+  granted     Boolean
+  textVersion String
+  text        String
+  ipHash      String?
+  userAgent   String?
+  createdAt   DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([phone, type, createdAt])
+}
+
+// ---------- Checkout & payments ----------
+
+model CheckoutSession {
+  id           String            @id @default(uuid()) @db.Uuid
+  tokenHash    String            @unique // sha256 of the opaque token held by the browser
+  leadId       String            @db.Uuid
+  lead         Lead              @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  batchId      String            @db.Uuid
+  batch        Batch             @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  plan         PlanCode
+  status       CheckoutStatus    @default(OPEN)
+  expiresAt    DateTime          @db.Timestamptz(3)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @db.Timestamptz(3)
+  reservations SeatReservation[]
+  orders       Order[]
+
+  @@index([leadId])
+  @@index([status, expiresAt])
+}
+
+model SeatReservation {
+  id                String            @id @default(uuid()) @db.Uuid
+  batchId           String            @db.Uuid
+  batch             Batch             @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  checkoutSessionId String            @db.Uuid
+  checkoutSession   CheckoutSession   @relation(fields: [checkoutSessionId], references: [id], onDelete: Restrict)
+  plan              PlanCode
+  status            ReservationStatus @default(ACTIVE)
+  expiresAt         DateTime          @db.Timestamptz(3)
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+  order             Order?
+
+  @@index([batchId, status, expiresAt])
+  @@index([checkoutSessionId])
+}
+
+model Order {
+  id                String          @id @default(uuid()) @db.Uuid
+  checkoutSessionId String          @db.Uuid
+  checkoutSession   CheckoutSession @relation(fields: [checkoutSessionId], references: [id], onDelete: Restrict)
+  batchId           String          @db.Uuid
+  batch             Batch           @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  reservationId     String?         @unique @db.Uuid
+  reservation       SeatReservation? @relation(fields: [reservationId], references: [id], onDelete: SetNull)
+  plan              PlanCode
+  priceTier         PriceTier
+  amountPaise       Int
+  currency          String          @default("INR")
+  receipt           String          @unique
+  razorpayOrderId   String?         @unique
+  status            OrderStatus     @default(CREATING)
+  idempotencyKey    String          @unique
+  reviewReason      String?
+  lastReconciledAt  DateTime?       @db.Timestamptz(3)
+  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
+  payments          Payment[]
+  enrollment        Enrollment?
+
+  @@index([status, createdAt])
+  @@index([checkoutSessionId])
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  orderId           String        @db.Uuid
+  order             Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  razorpayPaymentId String        @unique
+  amountPaise       Int
+  currency          String
+  status            PaymentStatus @default(CREATED)
+  method            String?
+  errorCode         String?
+  errorDescription  String?
+  verifiedAt        DateTime?     @db.Timestamptz(3)
+  capturedAt        DateTime?     @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+  enrollment        Enrollment?
+  refunds           Refund[]
+  invoices          Invoice[]
+
+  @@index([orderId])
+  @@index([status, createdAt])
+}
+
+model Enrollment {
+  id                 String             @id @default(uuid()) @db.Uuid
+  enrollmentCode     String             @unique
+  studentId          String             @db.Uuid
+  student            Student            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  batchId            String             @db.Uuid
+  batch              Batch              @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  plan               PlanCode
+  priceTier          PriceTier
+  orderId            String             @unique @db.Uuid
+  order              Order              @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  paymentId          String             @unique @db.Uuid
+  payment            Payment            @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  amountPaise        Int
+  status             EnrollmentStatus   @default(CONFIRMED)
+  provisioningStatus ProvisioningStatus @default(PENDING)
+  provisioningError  String?
+  provisionedAt      DateTime?          @db.Timestamptz(3)
+  accessEndsAt       DateTime?          @db.Timestamptz(3)
+  createdAt          DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @db.Timestamptz(3)
+  invoice            Invoice?
+  notifications      NotificationJob[]
+
+  @@index([batchId, status, plan])
+  @@index([studentId])
+  @@index([createdAt])
+}
+
+model Invoice {
+  id           String     @id @default(uuid()) @db.Uuid
+  number       String     @unique
+  kind         String // RECEIPT | TAX_INVOICE
+  enrollmentId String     @unique @db.Uuid
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+  paymentId    String     @db.Uuid
+  payment      Payment    @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  snapshot     Json // immutable copy of business + buyer + line items at issue time
+  issuedAt     DateTime   @default(now()) @db.Timestamptz(3)
+}
+
+model InvoiceCounter {
+  prefix String @id
+  next   Int    @default(1)
+}
+
+model Refund {
+  id               String       @id @default(uuid()) @db.Uuid
+  paymentId        String       @db.Uuid
+  payment          Payment      @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  razorpayRefundId String?      @unique
+  amountPaise      Int
+  status           RefundStatus @default(PENDING)
+  reason           String
+  requestedById    String?      @db.Uuid
+  requestedBy      AdminUser?   @relation(fields: [requestedById], references: [id], onDelete: SetNull)
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime     @updatedAt @db.Timestamptz(3)
+
+  @@index([paymentId])
+}
+
+// ---------- Admin ----------
+
+model AdminUser {
+  id               String         @id @default(uuid()) @db.Uuid
+  email            String         @unique
+  name             String
+  passwordHash     String
+  role             AdminRole      @default(VIEWER)
+  mfaSecret        String? // AES-GCM encrypted TOTP secret
+  mfaEnabled       Boolean        @default(false)
+  failedLoginCount Int            @default(0)
+  lockedUntil      DateTime?      @db.Timestamptz(3)
+  lastLoginAt      DateTime?      @db.Timestamptz(3)
+  isActive         Boolean        @default(true)
+  createdAt        DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime       @updatedAt @db.Timestamptz(3)
+  sessions         AdminSession[]
+  refunds          Refund[]
+}
+
+model AdminSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  tokenHash   String    @unique
+  adminUserId String    @db.Uuid
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  mfaVerified Boolean   @default(false)
+  expiresAt   DateTime  @db.Timestamptz(3)
+  lastSeenAt  DateTime  @default(now()) @db.Timestamptz(3)
+  ipHash      String?
+  userAgent   String?
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+}
+
+// ---------- Content ----------
+
+model Testimonial {
+  id          String   @id @default(uuid()) @db.Uuid
+  studentName String?
+  videoUrl    String
+  posterUrl   String?
+  caption     String?
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([isPublished, sortOrder])
+}
+
+model StudentArtwork {
+  id               String      @id @default(uuid()) @db.Uuid
+  kind             ArtworkKind
+  studentName      String
+  age              Int?
+  city             String?
+  batchLabel       String?
+  imageUrl         String // final artwork (or "after")
+  beforeImageUrl   String? // only for BEFORE_AFTER
+  imageAlt         String?
+  consentConfirmed Boolean     @default(false) // student agreed to public display
+  sortOrder        Int         @default(0)
+  isPublished      Boolean     @default(false)
+  createdAt        DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@index([kind, isPublished, sortOrder])
+}
+
+model Mentor {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique
+  name      String
+  degrees   String
+  bio       String
+  photoUrl  String?
+  photoAlt  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model SiteSetting {
+  key         String   @id
+  value       Json
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+}
+
+// ---------- Infrastructure ----------
+
+model WebhookEvent {
+  id          String        @id @default(uuid()) @db.Uuid
+  provider    String
+  eventId     String
+  eventType   String
+  payload     Json
+  status      WebhookStatus @default(RECEIVED)
+  attempts    Int           @default(0)
+  error       String?
+  receivedAt  DateTime      @default(now()) @db.Timestamptz(3)
+  processedAt DateTime?     @db.Timestamptz(3)
+
+  @@unique([provider, eventId])
+  @@index([status, receivedAt])
+}
+
+model NotificationJob {
+  id                String              @id @default(uuid()) @db.Uuid
+  dedupeKey         String              @unique
+  channel           NotificationChannel
+  recipient         String
+  template          String
+  payload           Json
+  status            NotificationStatus  @default(PENDING)
+  attempts          Int                 @default(0)
+  maxAttempts       Int                 @default(6)
+  nextAttemptAt     DateTime            @default(now()) @db.Timestamptz(3)
+  lockedUntil       DateTime?           @db.Timestamptz(3)
+  providerMessageId String?             @unique
+  lastError         String?
+  sentAt            DateTime?           @db.Timestamptz(3)
+  deliveredAt       DateTime?           @db.Timestamptz(3)
+  enrollmentId      String?             @db.Uuid
+  enrollment        Enrollment?         @relation(fields: [enrollmentId], references: [id], onDelete: SetNull)
+  createdAt         DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([status, nextAttemptAt])
+  @@index([enrollmentId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorType  String // ADMIN | SYSTEM | WEBHOOK | CUSTOMER
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipHash     String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entityType, entityId])
+  @@index([action, createdAt])
+}
+
+// ---------- Media library ----------
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+/// Every photo/video uploaded through the admin panel. Files live either on local disk (development /
+/// self-hosting, served from /media/...) or on Cloudinary (production). Content rows store the URL.
+model MediaAsset {
+  id           String    @id @default(uuid()) @db.Uuid
+  kind         MediaKind
+  provider     String // local | cloudinary
+  storageKey   String    @unique // local: relative path; cloudinary: "<resource_type>/<public_id>"
+  url          String    @unique
+  originalName String
+  mimeType     String
+  bytes        Int
+  width        Int?
+  height       Int?
+  alt          String?
+  uploadedById String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([kind, createdAt])
+}

@@ -1,0 +1,354 @@
+openapi: 3.1.0
+info:
+  title: Artwala Academy API
+  version: 1.0.0
+  description: |
+    All responses use the envelope `{ ok: true, data }` or `{ ok: false, error: { code, message, details? }, requestId }`.
+    Error messages are user-facing Hinglish. Every response carries `X-Request-Id`.
+    State-changing browser endpoints require a same-origin `Origin` header. Rate limits return 429 + `Retry-After`.
+servers: [{ url: https://yourdomain.example }]
+components:
+  securitySchemes:
+    adminSession:
+      {
+        type: apiKey,
+        in: cookie,
+        name: __Host-aw_admin,
+        description: 'Set by /api/admin/auth/login (aw_admin outside production)',
+      }
+    checkoutToken: { type: apiKey, in: header, name: X-Checkout-Token }
+    cronSecret: { type: http, scheme: bearer }
+    razorpaySignature: { type: apiKey, in: header, name: X-Razorpay-Signature }
+  schemas:
+    Error:
+      type: object
+      properties:
+        ok: { const: false }
+        error:
+          {
+            type: object,
+            properties: { code: { type: string }, message: { type: string }, details: { type: object } },
+          }
+        requestId: { type: string }
+    Plan: { type: string, enum: [BASIC, PRO] }
+    LeadRequest:
+      type: object
+      required: [plan, name, phone, email, termsAccepted]
+      properties:
+        plan: { $ref: '#/components/schemas/Plan' }
+        name: { type: string, maxLength: 80 }
+        phone: { type: string, description: 'Indian mobile; normalised to 10 digits starting 6-9' }
+        email: { type: string, format: email }
+        marketingConsent: { type: boolean, default: false }
+        termsAccepted: { const: true }
+        utm:
+          {
+            type: object,
+            properties:
+              {
+                source: { type: string },
+                medium: { type: string },
+                campaign: { type: string },
+                content: { type: string },
+                term: { type: string },
+              },
+          }
+        referrer: { type: string }
+    PaymentStatus:
+      type: object
+      properties:
+        status: { type: string, enum: [CONFIRMED, PENDING, REVIEW, FAILED, NONE] }
+        message: { type: string }
+        transactionId: { type: string }
+        enrollment:
+          type: object
+          properties:
+            enrollmentCode: { type: string }
+            plan: { $ref: '#/components/schemas/Plan' }
+            amountPaise: { type: integer }
+            startDateText: { type: string }
+            invoiceUrl: { type: [string, 'null'] }
+paths:
+  /api/course:
+    { get: { summary: Public course info (CDN-cached 5 min), responses: { '200': { description: OK } } } }
+  /api/batches/current:
+    {
+      get:
+        {
+          summary: Current public batch,
+          prices,
+          price ladder (cached 15 s),
+          responses: { '200': { description: OK }, '404': { description: No open batch } },
+        },
+    }
+  /api/plans: { get: { summary: Current plan prices, responses: { '200': { description: OK } } } }
+  /api/availability:
+    {
+      get:
+        {
+          summary: 'Seats filled / Pro remaining (cached 10 s; informational only)',
+          responses: { '200': { description: OK } },
+        },
+    }
+  /api/site-content:
+    {
+      get:
+        {
+          summary: Public site content (no policies/tax internals),
+          responses: { '200': { description: OK } },
+        },
+    }
+  /api/health:
+    {
+      get:
+        {
+          summary: 'Liveness/readiness: {status, checks:{database,cache}}',
+          responses: { '200': { description: healthy }, '503': { description: degraded } },
+        },
+    }
+  /api/leads:
+    post:
+      summary: Step 1 — store/refresh the lead and consent records
+      requestBody:
+        {
+          required: true,
+          content: { application/json: { schema: { $ref: '#/components/schemas/LeadRequest' } } },
+        }
+      responses:
+        '201': { description: '{ leadId, leadToken }' }
+        '409': { description: ENROLLMENT_CLOSED / PLAN_UNAVAILABLE }
+        '422': { description: Validation error with details.fields }
+        '429': { description: Rate limited }
+  /api/checkout/session:
+    post:
+      summary: Start a checkout for a lead and plan; returns the server-computed price
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [leadToken, plan],
+                      properties:
+                        { leadToken: { type: string }, plan: { $ref: '#/components/schemas/Plan' } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          '201': { description: '{ checkoutToken, summary }' },
+          '409': { description: SOLD_OUT / ENROLLMENT_CLOSED / CHECKOUT_EXPIRED },
+        }
+  /api/payments/create-order:
+    post:
+      summary: Create or reuse a Razorpay order; holds a seat. Amount is never accepted from the client.
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [checkoutToken, idempotencyKey],
+                      properties:
+                        {
+                          checkoutToken: { type: string },
+                          idempotencyKey: { type: string, pattern: '^[\w-]{16,64}$' },
+                        },
+                    },
+                },
+            },
+        }
+      responses:
+        '200':
+          {
+            description: '{ keyId, razorpayOrderId, amountPaise, currency, reservationExpiresAt, prefill, description }',
+          }
+        '409': { description: SOLD_OUT / ORDER_IN_PROGRESS / ALREADY_PAID / CHECKOUT_EXPIRED }
+        '503': { description: Gateway unavailable (seat released) }
+  /api/payments/verify:
+    post:
+      summary: Verify Razorpay checkout response (signature + payment fetch) and finalize
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [checkoutToken, razorpay_order_id, razorpay_payment_id, razorpay_signature],
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          '200':
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: '#/components/schemas/PaymentStatus' } } },
+            },
+          '422': { description: Invalid signature },
+          '404': { description: Order not part of this checkout },
+        }
+  /api/payments/status:
+    get:
+      summary: Private checkout status (reconciles with Razorpay on demand)
+      security: [{ checkoutToken: [] }]
+      responses:
+        {
+          '200':
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: '#/components/schemas/PaymentStatus' } } },
+            },
+          '401': { description: Missing token },
+        }
+  /api/payments/failure:
+    {
+      post:
+        {
+          summary: Informational cancel/failure report from the browser,
+          responses: { '200': { description: recorded } },
+        },
+    }
+  /api/webhooks/razorpay:
+    post:
+      summary: Razorpay webhook (payment.authorized|captured|failed, order.paid, refund.*)
+      security: [{ razorpaySignature: [] }]
+      responses:
+        {
+          '200': { description: '{ received, outcome: processed|duplicate|ignored }' },
+          '400': { description: Invalid signature },
+          '500': { description: Processing error — Razorpay retries },
+        }
+  /api/webhooks/whatsapp:
+    {
+      get: { summary: Meta verification handshake },
+      post: { summary: Delivery status updates (X-Hub-Signature-256) },
+    }
+  /api/invoices/download:
+    {
+      get:
+        {
+          summary: 'PDF receipt/invoice via signed link (?t=) or admin session (?number=)',
+          responses:
+            { '200': { description: application/pdf }, '403': { description: invalid/expired link } },
+        },
+    }
+  /api/cron/reconcile:
+    { get: { summary: Payment reconciliation + reservation expiry, security: [{ cronSecret: [] }] } }
+  /api/cron/jobs: { get: { summary: Notification + provisioning workers, security: [{ cronSecret: [] }] } }
+  /api/admin/auth/login: { post: { summary: 'Password login → { next: dashboard|mfa|mfa-setup }' } }
+  /api/admin/auth/mfa: { post: { summary: Verify TOTP code for this session } }
+  /api/admin/auth/mfa-setup:
+    { get: { summary: Issue pending TOTP secret }, post: { summary: Confirm and enable MFA } }
+  /api/admin/auth/logout: { post: { summary: Revoke session } }
+  /api/admin/dashboard:
+    {
+      get:
+        {
+          summary: Revenue,
+          payments,
+          enrollments,
+          leads,
+          conversion,
+          batches,
+          trends,
+          alerts,
+          security: [{ adminSession: [] }],
+          description: 'Permission dashboard:view (VIEWER+)',
+        },
+    }
+  /api/admin/students:
+    {
+      get:
+        {
+          summary: 'Enrollments list (q, plan, status, batchId, page, pageSize, format=csv)',
+          security: [{ adminSession: [] }],
+          description: 'students:view (SUPPORT+); CSV needs data:export (ADMIN+)',
+        },
+    }
+  /api/admin/students/{id}:
+    { get: { summary: Student detail with payments, refunds, consents, security: [{ adminSession: [] }] } }
+  /api/admin/leads:
+    {
+      get:
+        { summary: 'Leads (q, status, plan, consent=yes|no, format=csv)', security: [{ adminSession: [] }] },
+    }
+  /api/admin/payments:
+    {
+      get:
+        {
+          summary: 'Orders + payments + refunds (q, status, plan, format=csv)',
+          security: [{ adminSession: [] }],
+        },
+    }
+  /api/admin/payments/{id}/reconcile:
+    { post: { summary: Reconcile one order with Razorpay (ADMIN+), security: [{ adminSession: [] }] } }
+  /api/admin/payments/{id}/resolve:
+    {
+      post:
+        {
+          summary: 'Enroll a NEEDS_REVIEW payment; body { confirm: "ENROLL" } (OWNER)',
+          security: [{ adminSession: [] }],
+        },
+    }
+  /api/admin/refunds:
+    {
+      post:
+        {
+          summary: 'Refund; body { paymentId, amountPaise, reason, confirm: "REFUND" } (OWNER)',
+          security: [{ adminSession: [] }],
+        },
+    }
+  /api/admin/batches:
+    {
+      get: { summary: Batches with live availability, security: [{ adminSession: [] }] },
+      post: { summary: Create batch + pricing (ADMIN+), security: [{ adminSession: [] }] },
+    }
+  /api/admin/batches/{id}:
+    { patch: { summary: Update batch + pricing (ADMIN+), security: [{ adminSession: [] }] } }
+  /api/admin/content:
+    {
+      get: { summary: Full site content, security: [{ adminSession: [] }] },
+      patch:
+        {
+          summary: 'Partial update by section (strict schema); revalidates pages',
+          security: [{ adminSession: [] }],
+        },
+    }
+  /api/admin/content/collections:
+    {
+      get: { summary: Testimonials, artworks, mentors },
+      post:
+        {
+          summary: 'create/update/delete one item { collection, action, id?, data? } | reorder { action: reorder, collection, ids[] } | bulk add { action: bulkCreate, collection: artworks, items[] ≤40 }',
+        },
+    }
+  /api/admin/media:
+    {
+      get: { summary: 'Media library (?kind=IMAGE|VIDEO&page=) with usedIn for each file' },
+      post: { summary: 'Upload (multipart: file, kind=image|video, alt?) — local storage only' },
+    }
+  /api/admin/media/upload-config:
+    { get: { summary: 'How to upload (?kind=image|video): local, signed Cloudinary, or none' } }
+  /api/admin/media/register:
+    { post: { summary: 'Record a finished signed Cloudinary upload in the library' } }
+  /api/admin/media/{id}:
+    {
+      patch: { summary: 'Edit alt text { alt }' },
+      delete: { summary: 'Delete file (409 MEDIA_IN_USE if used on the site)' },
+    }
+  /media/{path}: { get: { summary: 'Serve a locally stored upload (Range supported)' } }
+  /api/admin/enrollments/{id}/resend: { post: { summary: Re-queue confirmation email + WhatsApp (SUPPORT+) } }
+  /api/admin/enrollments/{id}/provisioned: { post: { summary: Mark course-app access given (SUPPORT+) } }
+  /api/admin/uploads/sign: { post: { summary: 'Signed Cloudinary upload params { kind: image|video }' } }

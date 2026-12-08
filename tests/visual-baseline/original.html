@@ -1,0 +1,997 @@
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- Original prototype, unchanged except: Google Fonts link replaced by the same self-hosted Poppins/Hind files the app uses. --><style>
+/* poppins-devanagari-500-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-500-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* poppins-latin-ext-500-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-500-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* poppins-latin-500-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* poppins-devanagari-600-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-600-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* poppins-latin-ext-600-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-600-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* poppins-latin-600-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* poppins-devanagari-700-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-700-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-700-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* poppins-latin-ext-700-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* poppins-latin-700-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* poppins-devanagari-800-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-800-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-devanagari-800-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* poppins-latin-ext-800-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-800-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-ext-800-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* poppins-latin-800-normal */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* hind-devanagari-400-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/hind/files/hind-devanagari-400-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-devanagari-400-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* hind-latin-ext-400-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-ext-400-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-ext-400-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* hind-latin-400-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-400-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-400-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* hind-devanagari-500-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/hind/files/hind-devanagari-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-devanagari-500-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* hind-latin-ext-500-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-ext-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-ext-500-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* hind-latin-500-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-500-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* hind-devanagari-600-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/hind/files/hind-devanagari-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-devanagari-600-normal.woff) format('woff');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+/* hind-latin-ext-600-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-ext-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-ext-600-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* hind-latin-600-normal */
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/hind/files/hind-latin-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/hind/files/hind-latin-600-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}</style>
+<title>Artwala Academy Portrait Course</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="45 classes mein zero se realistic portrait. Harsh Vardhan aur Megha Sharma ke saath, Hinglish mein.">
+<style>
+/* Layout: single-column mobile-first sales page. Purple brand bands for hero, pricing and final CTA; white sections between. Single brand look by choice (light). */
+:root{
+  --purple:#28003f; --purple-2:#3a0a5c; --amber:#fdb800; --amber-ink:#28003f;
+  --ink:#1e0f2b; --muted:#665a73; --line:#ebe4f0; --bg:#ffffff; --tint:#f8f4fb;
+  --ok:#16a34a; --no:#dc2626;
+  --display:"Poppins","Segoe UI",system-ui,sans-serif;
+  --body:"Hind","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0}
+img{max-width:100%}
+html{scroll-behavior:smooth}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; padding-bottom:84px; overflow-x:hidden}
+h1,h2,h3{font-family:var(--display); line-height:1.15; margin:0; text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1040px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+section.tint{background:var(--tint)}
+.band{background:var(--purple); color:#fff}
+.sec-head{display:flex; flex-direction:column; gap:10px; margin-bottom:28px; max-width:700px}
+.sec-head h2{font-size:clamp(26px,4vw,38px); font-weight:800}
+.sec-head p{color:var(--muted)}
+.band .sec-head p{color:#d9c9e6}
+.kicker{font-family:var(--display); font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:#a16207}
+.band .kicker{color:var(--amber)}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--display); font-weight:700; font-size:17px; border-radius:12px; padding:15px 22px; border:0; cursor:pointer; text-decoration:none; position:relative; overflow:hidden}
+.btn-main{background:var(--amber); color:var(--amber-ink); box-shadow:0 4px 0 #c48e00}
+.btn-main::after{content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent); transform:skewX(-20deg); animation:shine 3.8s 1.2s infinite; pointer-events:none}
+@keyframes shine{0%{left:-60%}28%,100%{left:130%}}
+.btn-main:hover{filter:brightness(1.05)}
+.btn-main:active{transform:translateY(2px); box-shadow:0 2px 0 #c48e00}
+.btn-line{background:transparent; border:2px solid currentColor; color:inherit}
+.btn-pro{background:var(--purple); color:#fff; box-shadow:0 4px 0 #12001d}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+.btn-wide{width:100%}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 #c48e00, 0 0 0 0 rgba(253,184,0,.55)} 50%{box-shadow:0 4px 0 #c48e00, 0 0 0 12px rgba(253,184,0,0)}}
+
+.ribbon{background:#fff7d6; color:#5c4300; font-size:13px; text-align:center; padding:6px 16px}
+
+/* top bar + nav */
+.topbar{background:var(--amber); color:var(--amber-ink); font-family:var(--display); font-weight:600; font-size:14px}
+.topbar .in{display:flex; justify-content:center; align-items:center; gap:6px 14px; flex-wrap:wrap; padding-block:8px; text-align:center}
+.tm{font-variant-numeric:tabular-nums; font-weight:800}
+.dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:#dc2626; margin-right:4px; animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:#fff; border-bottom:1px solid var(--line)}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:#fff}
+nav .in{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:10px}
+nav .btn{padding:9px 16px; font-size:15px}
+.logo{display:inline-flex; flex-direction:column; gap:3px; text-decoration:none}
+.logo .w{display:flex; align-items:center; gap:5px; font-family:var(--display); font-weight:800; font-size:21px; line-height:1}
+.logo .a{background:var(--amber); color:var(--purple); border-radius:6px; padding:3px 7px}
+.logo .b{color:var(--purple)}
+.logo .c{display:flex; align-items:center; gap:6px; font-family:var(--display); font-size:8px; letter-spacing:.55em; color:#c48e00}
+.logo .c::before,.logo .c::after{content:""; flex:1; height:1px; background:var(--purple); opacity:.5}
+
+/* hero */
+.hero{padding-block:40px 48px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; width:420px; height:420px; right:-120px; top:-140px; border-radius:50%; background:radial-gradient(circle, rgba(253,184,0,.18), transparent 65%); pointer-events:none; animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-30px,30px)}}
+.hero .in{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:36px; align-items:center; position:relative; z-index:1}
+@media (max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr); gap:24px}}
+.hero h1{font-size:clamp(30px,4.1vw,46px); font-weight:800}
+.hero h1 em{font-style:normal; color:var(--amber)}
+.hero .lead{font-size:18px; color:#e8dcf1; margin-top:12px}
+@media (min-width:821px){
+  .hero{padding-block:28px 36px}
+  .hero .copy{gap:14px}
+  .hero .in{align-items:start}
+}
+.hero .copy{display:flex; flex-direction:column; gap:18px; min-width:0}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:1px solid rgba(255,255,255,.28); border-radius:30px; padding:5px 12px; font-size:14px; background:rgba(255,255,255,.06)}
+.chip.pro{border-color:var(--amber); color:var(--amber); text-decoration:none; font-weight:600}
+.micro{font-size:14px; color:#d9c9e6}
+
+/* placeholders */
+.ph{border:2px dashed #c9b8d6; border-radius:14px; background:repeating-linear-gradient(45deg,#faf6fd,#faf6fd 10px,#f3ecf8 10px,#f3ecf8 20px); color:#6b5a78; display:grid; place-items:center; text-align:center; padding:16px; font-size:14px; min-height:160px}
+.band .ph{border-color:rgba(255,255,255,.35); background:repeating-linear-gradient(45deg,rgba(255,255,255,.05),rgba(255,255,255,.05) 10px,rgba(255,255,255,.09) 10px,rgba(255,255,255,.09) 20px); color:#e8dcf1}
+.ph.video{aspect-ratio:16/9; max-width:100%; min-height:0}
+.ph.vert{aspect-ratio:9/16; max-width:100%; min-height:0}
+.ph b{display:block; font-family:var(--display); font-size:16px}
+.play{width:58px; height:58px; border-radius:50%; background:var(--amber); color:var(--purple); display:grid; place-items:center; font-size:22px; margin:0 auto 8px; animation:pulse 2.4s ease-in-out infinite}
+
+/* social stats */
+.social{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+@media (max-width:520px){.social{gap:8px}}
+.sc{background:#fff; color:var(--ink); border-radius:16px; padding:14px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.18); transition:transform .25s}
+.sc:hover{transform:translateY(-4px)}
+.sc svg{width:38px; height:38px}
+.sc b{font-family:var(--display); font-size:clamp(17px,2.6vw,22px); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums}
+.sc > span{font-size:12px; color:var(--muted); line-height:1.2}
+
+.proof{border-bottom:1px solid var(--line); padding-block:18px; background:#fff}
+.proof .in{display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px; font-size:15px; color:var(--muted); text-align:center}
+.proof b{color:var(--ink); font-family:var(--display)}
+
+/* animated headline */
+.wordline .wd{display:inline-block; transition:transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s; transition-delay:calc(var(--i) * 90ms)}
+.anim .wordline:not(.on) .wd{transform:translateY(.55em) rotate(4deg); opacity:.15}
+.hl{position:relative; white-space:nowrap}
+.hl::before{content:""; position:absolute; left:-4px; right:-4px; bottom:.08em; height:.38em; background:var(--amber); z-index:-1; border-radius:4px; transform-origin:left; transition:transform .7s .55s cubic-bezier(.2,.8,.2,1)}
+.anim .wordline:not(.on) .hl::before{transform:scaleX(0)}
+.wordline{position:relative; z-index:0}
+
+/* before/after */
+.ba-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.ba-card{border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; background:#fff}
+.ba-pair{display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center}
+.ba-pair .ph{min-height:150px; font-size:13px}
+.ba-pair .arrow{font-size:20px; color:#a16207; animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.ba-who{font-size:14px; color:var(--muted)}
+.ba-who b{color:var(--ink)}
+
+.two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:32px; align-items:center}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.ticks li::before{content:"✓  "; color:var(--ok); font-weight:800}
+
+.t-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px}
+.t-grid .ph{min-height:0}
+
+/* testimonials: swipe carousel, one card at a time on phone */
+.t-swipe{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.t-swipe::-webkit-scrollbar{display:none}
+.t-swipe > *{flex:0 0 calc((100% - 42px) / 4); scroll-snap-align:start; min-height:0}
+@media (max-width:820px){.t-swipe > *{flex-basis:calc((100% - 14px) / 2)}}
+@media (max-width:520px){.t-swipe > *{flex-basis:68%; scroll-snap-align:center}}
+.t-dots{display:none; justify-content:center; align-items:center; gap:8px; margin-top:12px}
+.t-dots i{width:8px; height:8px; border-radius:8px; background:var(--line); transition:width .3s, background .3s}
+.t-dots i.on{width:22px; background:var(--amber)}
+.swipe-hint{display:none; text-align:center; font-size:13px; color:var(--muted); margin-top:6px}
+@media (max-width:820px){.t-dots{display:flex} .swipe-hint{display:block}}
+
+/* phone: tighter masterpieces + price boxes */
+@media (max-width:520px){
+  .mp-sec{padding-block:40px}
+  .mp-sec .sec-head{margin-bottom:16px}
+  .mp{width:140px}
+  .mp .ph{font-size:11px; padding:8px}
+  .mp small{font-size:11px}
+  .mrows .marquee + .marquee{display:none}
+  .pcard{padding:18px; gap:12px}
+  .pprice b{font-size:40px}
+  .incl{font-size:15px; gap:6px}
+}
+
+/* masterpieces marquee */
+.marquee{overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track-m{display:flex; gap:14px; width:max-content; animation:slide 38s linear infinite; padding-block:6px}
+.track-m.rev{animation-direction:reverse; animation-duration:44s}
+.marquee:hover .track-m{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mp{width:200px; flex:none; display:flex; flex-direction:column; gap:6px}
+.mp .ph{aspect-ratio:4/5; min-height:0; font-size:13px}
+.mp small{font-size:13px; color:#d9c9e6; text-align:center}
+.mrows{display:flex; flex-direction:column; gap:14px}
+
+/* for me: ticks glow, cross shakes */
+.fit{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px}
+.fit div{display:flex; gap:12px; align-items:flex-start; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px}
+.fit .y::before{content:"✓"; color:var(--ok); font-weight:800; font-size:20px; line-height:1.2; display:inline-block}
+.fit .n::before{content:"✕"; color:var(--no); font-weight:800; font-size:20px; line-height:1.2; display:inline-block}
+.anim .fit .y.on{animation:glowG 1.8s calc(var(--d,0) * 110ms + .5s) both}
+.anim .fit .y.on::before{animation:tickPop 1.8s calc(var(--d,0) * 110ms + .5s) both}
+.anim .fit .n.on{animation:shake .5s 1.2s 2, glowR 1.8s 1.2s both}
+@keyframes glowG{40%{border-color:#86efac; box-shadow:0 0 0 4px rgba(34,197,94,.18), 0 0 22px rgba(34,197,94,.35)} 100%{border-color:#bbf7d0; box-shadow:0 0 12px rgba(34,197,94,.15)}}
+@keyframes tickPop{40%{transform:scale(1.45); text-shadow:0 0 12px rgba(34,197,94,.9)}100%{transform:scale(1); text-shadow:0 0 6px rgba(34,197,94,.5)}}
+@keyframes glowR{40%{border-color:#fca5a5; box-shadow:0 0 0 4px rgba(220,38,38,.15), 0 0 22px rgba(220,38,38,.35)} 100%{border-color:#fecaca; box-shadow:0 0 12px rgba(220,38,38,.15)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* hybrid */
+.hyb{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+@media (max-width:760px){.hyb{grid-template-columns:minmax(0,1fr)}}
+.hcard{border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:12px; position:relative}
+.hcard.rec{background:#fff; border:2px solid var(--line)}
+.hcard.live{background:var(--purple); color:#fff}
+.hcard .big{font-size:40px; line-height:1}
+.hcard h3{font-size:24px}
+.hcard p{font-size:16px}
+.hcard.rec p{color:var(--muted)}
+.hcard .q{font-family:var(--display); font-weight:600; font-size:16px; background:rgba(253,184,0,.15); border-left:4px solid var(--amber); padding:10px 12px; border-radius:6px; color:#fff}
+.hcard .ans{background:#dcfce7; color:#14532d; border-left:4px solid var(--ok); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; font-size:16px}
+.hcard .ans b.t{font-family:var(--display); font-size:17px; color:#14532d}
+.hcard .ans ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
+.hcard .ans li::before{content:"✓  "; color:var(--ok); font-weight:800}
+.anim .hcard .ans{transition:transform .6s .5s cubic-bezier(.2,1.3,.4,1), box-shadow .6s .5s}
+.anim .hcard.live:not(.on) .ans{transform:scale(.92)}
+.anim .hcard.live.on .ans{box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+.pill{align-self:flex-start; background:var(--amber); color:var(--purple); font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.08em; padding:3px 9px; border-radius:20px}
+.pill.red{background:#dc2626; color:#fff}
+.extras{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; justify-content:center}
+.extras span{background:#fff; border:1px solid var(--line); border-radius:30px; padding:7px 14px; font-size:15px}
+
+/* accordion (FAQ) */
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none; cursor:pointer; padding:16px 4px; display:flex; justify-content:space-between; gap:12px; font-family:var(--display); font-weight:600; font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; font-size:22px; line-height:1; color:#a16207; transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+.acc-body{padding:0 4px 16px; color:var(--muted)}
+
+/* verify */
+.verify{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+.vcard{display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-radius:14px; padding:16px; text-decoration:none; background:#fff; transition:border-color .2s, transform .2s}
+.vcard:hover{border-color:var(--purple); transform:translateY(-3px)}
+.vcard .h{display:flex; align-items:center; gap:8px; font-family:var(--display); font-weight:700; font-size:17px}
+.vcard .h svg{width:26px; height:26px; flex:none}
+.vcard span{color:var(--muted); font-size:15px}
+.vcard em{font-style:normal; color:#7c3aed; font-weight:600; font-size:14px}
+
+/* mentors + mission */
+.mentors{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
+.mentor{border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; background:#fff}
+.mentor .ph{aspect-ratio:4/3; min-height:0}
+.mentor h3{font-size:21px}
+.mentor .deg{font-family:var(--display); font-weight:600; font-size:13px; color:#a16207; letter-spacing:.04em}
+.mentor p{color:var(--muted); font-size:15px}
+.mission{margin-top:26px; background:var(--purple); color:#fff; border-radius:20px; padding:26px; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden}
+.mission::after{content:"🎨"; position:absolute; right:16px; bottom:-10px; font-size:110px; opacity:.08}
+.mission h3{font-size:clamp(22px,3.4vw,30px)}
+.mission h3 em{font-style:normal; color:var(--amber)}
+.mission p{color:#e8dcf1; font-size:17px; max-width:720px}
+
+/* careers */
+.careers{display:flex; flex-wrap:wrap; gap:10px}
+.careers span{border:1px solid var(--line); background:#fff; border-radius:30px; padding:8px 14px; font-size:15px; transition:transform .2s, background .2s}
+.careers span:hover{transform:translateY(-2px); background:#fffaeb}
+.clarity{margin-top:20px; display:flex; gap:14px; align-items:flex-start; background:#fff; border:2px solid var(--amber); border-radius:16px; padding:18px}
+.clarity .ic{font-size:30px; line-height:1}
+.clarity b{font-family:var(--display); font-size:18px; display:block; margin-bottom:4px}
+.clarity p{color:var(--muted); font-size:16px}
+
+/* pricing */
+.date-pill{display:inline-block; background:var(--amber); color:var(--purple); border-radius:10px; padding:0 10px; animation:datepop 2.8s ease-in-out infinite}
+@keyframes datepop{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) scale(1.04)}}
+.price-wrap{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start}
+@media (max-width:820px){.price-wrap{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:#fff; color:var(--ink); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:14px; position:relative}
+.pcard.main{border:3px solid var(--amber)}
+.pcard h3{font-size:20px}
+.pcard.pro{border:3px solid transparent; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(var(--ang,0deg), #fdb800, #7c3aed, #fdb800) border-box; animation:spin 4s linear infinite}
+@property --ang{syntax:'<angle>'; initial-value:0deg; inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.ribbon-pro{position:absolute; top:-14px; right:16px; background:#dc2626; color:#fff; font-family:var(--display); font-weight:700; font-size:12px; letter-spacing:.06em; padding:5px 12px; border-radius:20px; box-shadow:0 4px 12px rgba(220,38,38,.4); animation:datepop 2.2s ease-in-out infinite}
+.pro-seats{display:flex; align-items:center; gap:10px; background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:10px 12px; font-size:15px; color:#7f1d1d}
+.pro-seats b{font-family:var(--display); font-size:24px; color:#dc2626; line-height:1}
+.ptimer{background:var(--purple); color:#fff; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:15px}
+.ptimer .tm{color:var(--amber)}
+.pprice{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.pprice b{font-family:var(--display); font-size:46px; font-weight:800; line-height:1}
+.pprice s{color:var(--muted); font-size:20px}
+.pprice small{color:var(--muted)}
+.ladder{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; text-align:center; font-size:13px}
+.ladder div{border:1px solid var(--line); border-radius:10px; padding:8px 4px; display:flex; flex-direction:column; gap:2px; color:var(--muted)}
+.ladder b{font-family:var(--display); font-size:17px; color:var(--ink)}
+.ladder .done{opacity:.55; text-decoration:line-through}
+.ladder .now{border:2px solid var(--amber); background:#fffaeb; color:var(--ink); font-weight:600}
+.incl{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; font-size:16px}
+.incl li::before{content:"✓  "; color:var(--ok); font-weight:800}
+.seats{display:flex; flex-direction:column; gap:6px; font-size:14px}
+.track{height:10px; background:var(--line); border-radius:10px; overflow:hidden}
+.track i{display:block; height:100%; background:var(--amber); transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.demo-link{text-align:center; font-size:15px; color:var(--muted)}
+.demo-link a{color:#7c3aed; font-weight:600}
+.pay-row{display:flex; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--muted); justify-content:center}
+.pay-row span{border:1px solid var(--line); border-radius:6px; padding:2px 8px}
+
+.final{text-align:center}
+.final .in{display:flex; flex-direction:column; align-items:center; gap:16px}
+.final h2{font-size:clamp(28px,4.4vw,42px); font-weight:800; max-width:720px}
+.linkbtn{background:none; border:0; color:#e8dcf1; text-decoration:underline; font-size:16px; cursor:pointer; font-family:var(--body)}
+
+footer{background:#1a0029; color:#bfaecd; font-size:14px; padding-block:32px}
+footer .in{display:flex; flex-direction:column; gap:14px}
+footer .links{display:flex; flex-wrap:wrap; gap:8px 18px}
+footer a{color:#e8dcf1}
+footer .todo{color:#fdb800}
+
+.sticky{position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--purple); color:#fff; border-top:1px solid rgba(255,255,255,.12);
+  padding:10px max(16px, env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.sticky{transition:transform .35s ease}
+.sticky.away{transform:translateY(110%)}
+.sticky .row{max-width:1040px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px}
+.sticky .p{display:flex; flex-direction:column; line-height:1.25}
+.sticky .p b{font-family:var(--display); font-size:20px}
+.sticky .p small{font-size:12px; color:#d9c9e6}
+.sticky .btn{padding:11px 18px; font-size:16px}
+
+.toast{position:fixed; z-index:26; left:max(12px, env(safe-area-inset-left,0px)); bottom:calc(84px + env(safe-area-inset-bottom,0px)); width:min(360px, calc(100% - 24px)); background:#fff; color:var(--ink); border-radius:16px; box-shadow:0 14px 40px rgba(40,0,63,.3); padding:14px 44px 14px 14px; display:flex; gap:12px; align-items:center; border:2px solid var(--amber); transition:transform .5s cubic-bezier(.2,.9,.2,1.2), opacity .4s}
+.toast.off{transform:translateY(30px) scale(.9); opacity:0; pointer-events:none}
+.toast .em{font-size:30px; animation:wiggle 1.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.toast b{font-family:var(--display); font-size:15px; display:block; line-height:1.3}
+.toast a{color:#7c3aed; font-weight:600; font-size:14px}
+.toast .x{top:8px; right:8px; width:28px; height:28px; font-size:16px}
+
+/* scroll reveal: resting state is visible; JS only adds motion */
+.anim .rv{transition:transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s; transition-delay:calc(var(--d,0) * 110ms)}
+.anim .rv:not(.on){transform:translateY(34px); opacity:.25}
+.anim .pop:not(.on){transform:scale(.7) translateY(20px); opacity:.2}
+.anim .pop{transition:transform .6s cubic-bezier(.2,1.4,.4,1), opacity .5s; transition-delay:calc(var(--d,0) * 120ms)}
+.anim .pop.on svg{animation:bounce .8s calc(var(--d,0) * 120ms + .3s) both}
+@keyframes bounce{30%{transform:translateY(-8px) scale(1.12)}60%{transform:translateY(0) scale(.96)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important; transition:none !important}
+  .anim .rv:not(.on),.anim .pop:not(.on),.anim .wordline:not(.on) .wd,.anim .hcard.live:not(.on) .ans{transform:none; opacity:1}
+  .anim .wordline:not(.on) .hl::before{transform:none}
+  .btn-main::after{display:none}
+}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:50; background:rgba(26,0,41,.6); display:grid; place-items:end center;
+  padding:16px max(16px, env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+@media (min-width:640px){.modal{place-items:center}}
+.sheet{background:#fff; border-radius:20px; width:100%; max-width:460px; max-height:100%; overflow:auto; padding:22px; display:flex; flex-direction:column; gap:14px; position:relative; animation:up .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(40px); opacity:.3}}
+.sheet h3{font-size:22px; padding-right:32px}
+.x{position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:0; background:var(--tint); font-size:20px; cursor:pointer; color:var(--ink)}
+.steps{display:flex; gap:6px}
+.steps i{flex:1; height:5px; border-radius:5px; background:var(--line); transition:background .3s}
+.steps i.on{background:var(--amber)}
+label{display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:14px}
+input{font:inherit; font-weight:400; font-size:16px; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px; color:var(--ink); background:#fff; width:100%}
+.plan{display:flex; flex-direction:column; gap:8px}
+.plan label{flex-direction:row; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:12px; padding:12px; font-weight:500; cursor:pointer}
+.plan label:has(input:checked){border-color:var(--amber); background:#fffaeb}
+.plan input{width:auto}
+.plan .pp{margin-left:auto; font-family:var(--display); font-weight:700}
+.sum{background:var(--tint); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; font-size:15px}
+.sum div{display:flex; justify-content:space-between; gap:8px}
+.note-sm{font-size:13px; color:var(--muted)}
+.err{color:var(--no); font-size:14px}
+.welcome ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient>
+    <symbol id="i-yt" viewBox="0 0 48 48"><rect x="2" y="9" width="44" height="30" rx="9" fill="#ff0000"/><path d="M20 17 L32 24 L20 31 Z" fill="#fff"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#igg)"/><rect x="12" y="12" width="24" height="24" rx="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="33.5" cy="14.5" r="2.2" fill="#fff"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#1877f2"/><path d="M26.5 38V26.5h4l.6-4.6h-4.6v-2.9c0-1.3.4-2.3 2.3-2.3h2.4v-4.1c-.4-.1-1.9-.2-3.5-.2-3.5 0-5.8 2.1-5.8 6v3.5h-3.9v4.6h3.9V38z" fill="#fff"/></symbol>
+    <symbol id="i-st" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fdb800"/><path d="M24 12 L34 17 L24 22 L14 17 Z" fill="#28003f"/><path d="M18 20 v6 c0 2.5 3 4 6 4 s6-1.5 6-4 v-6 l-6 3 z" fill="#28003f"/><path d="M33 17 v8" stroke="#28003f" stroke-width="2"/></symbol>
+    <symbol id="i-g" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#e5e7eb"/><path d="M34 24.3c0-.8-.1-1.4-.2-2H24v3.8h5.7c-.2 1.3-1.1 2.9-3 4l4.5 3.5c2.7-2.4 2.8-5.9 2.8-9.3z" fill="#4285f4"/><path d="M24 35c3 0 5.4-1 7.2-2.6l-4.5-3.5c-.8.6-2 1-3.2 1-2.9 0-5-1.9-5.8-4.4l-4.6 3.6C14.9 32.6 19.1 35 24 35z" fill="#34a853"/><path d="M18.2 25.5c-.4-1-.4-2.1 0-3.1l-4.6-3.6c-1.7 3.2-1.7 7 0 10.3z" fill="#fbbc05"/><path d="M24 17.1c1.7 0 3 .7 3.8 1.4l3.6-3.5C29.4 13.4 27 12.3 24 12.3c-4.9 0-9.1 2.4-11 6.5l4.6 3.6c.9-2.5 3-5.3 6.4-5.3z" fill="#ea4335"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="topbar"><div class="in"><span><span class="dot"></span><span data-bl>Next Batch</span> starts Monday, <span data-start>–</span></span><span>Enrollment closes in <span class="tm" data-timer>–</span></span></div></div>
+
+<nav><div class="in">
+  <a class="logo" href="#top" aria-label="Artwala Academy home"><span class="w"><span class="a">ART</span><span class="b">WALA</span></span><span class="c">ACADEMY</span></a>
+  <button class="btn btn-main" data-join>Join Now</button>
+</div></nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="band hero"><div class="in">
+  <div class="copy">
+    <span class="kicker rv">2-month guided portrait program</span>
+    <h1 class="rv" style="--d:1">Sirf 45 Classes mein <em>Zero se Realistic Portrait</em> 🎨</h1>
+    <p class="lead rv" style="--d:2">No art background needed. Pencil pakadna bhi nahi aata? Perfect, yahin se shuru karenge.</p>
+    <div class="chips rv" style="--d:3"><span class="chip">🎥 45 recorded classes</span><span class="chip">🔴 LIVE doubts 2×/week</span><a class="chip pro" href="#pricing">⭐ Pro: only <span data-procap>25</span> seats</a></div>
+    <div class="rv" style="--d:4;display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-main btn-wide pulse" data-join>Join <span data-bl>Next Batch</span> @ ₹1,499 →</button>
+      <span class="micro">✓ UPI / Card &nbsp; ✓ Instant access</span>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="ph video rv" style="--d:2"><div><div class="play">▶</div><b>90 sec hero video</b>Harsh camera pe → students ka pehla vs final portrait → "Batch Monday se"</div></div>
+    <div class="social">
+      <a class="sc pop" style="--d:1" href="https://www.youtube.com/@Artwala_Academy" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg><b>1 Lakh+</b><span>YouTube Subscribers</span></a>
+      <a class="sc pop" style="--d:2" href="https://www.instagram.com/harsh_vardhan0.2/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><b>2 Lakh+</b><span>Instagram Followers</span></a>
+      <div class="sc pop" style="--d:3"><svg aria-hidden="true"><use href="#i-st"/></svg><b><span data-count="2000">2000</span>+</b><span>Students Taught</span></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="proof"><div class="in">
+  <span>🔥 <b>20M+ views</b> on our Nose drawing reel</span>
+  <span>▶ <b>8.9 Lakh views</b> on our free sketching class</span>
+  <span>👥 <b>49K</b> on Facebook</span>
+</div></div>
+
+<!-- BEFORE / AFTER -->
+<section><div class="in">
+  <div class="sec-head"><span class="kicker">Real students, real progress</span>
+    <h2 class="wordline"><span class="wd" style="--i:0">Inhone</span> <span class="wd" style="--i:1">bhi</span> <span class="wd hl" style="--i:2">zero se</span> <span class="wd" style="--i:3">shuru</span> <span class="wd" style="--i:4">kiya</span> <span class="wd" style="--i:5">tha</span></h2></div>
+  <div class="ba-grid">
+    <div class="ba-card rv" style="--d:0"><div class="ba-pair"><div class="ph"><div><b>Class 1</b>Pehli drawing</div></div><span class="arrow">→</span><div class="ph"><div><b>Final</b>Realistic portrait</div></div></div><p class="ba-who"><b>[Student naam], [umar]</b> · [shehar]</p></div>
+    <div class="ba-card rv" style="--d:1"><div class="ba-pair"><div class="ph"><div><b>Class 1</b>Pehli drawing</div></div><span class="arrow">→</span><div class="ph"><div><b>Final</b>Realistic portrait</div></div></div><p class="ba-who"><b>[Student naam], [umar]</b> · [shehar]</p></div>
+    <div class="ba-card rv" style="--d:2"><div class="ba-pair"><div class="ph"><div><b>Class 1</b>Pehli drawing</div></div><span class="arrow">→</span><div class="ph"><div><b>Final</b>Realistic portrait</div></div></div><p class="ba-who"><b>[Student naam], [umar]</b> · [shehar]</p></div>
+  </div>
+</div></section>
+
+<!-- FREE DEMO -->
+<section class="tint" id="demo"><div class="in two">
+  <div class="sec-head rv" style="margin:0"><span class="kicker">Free demo class</span><h2>Pehle free demo lo, dekho hum kaise sikhate hain 👀</h2><p>Free demo dekho. Samajh aaye aur pasand aaye, tabhi join karo.</p>
+    <div style="margin-top:6px"><button class="btn btn-main" data-join>Join Now →</button></div>
+  </div>
+  <div class="ph video rv" style="--d:1"><div><div class="play">▶</div><b>Free demo class · 8–10 min</b>Video yahan lagega</div></div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section><div class="in">
+  <div class="sec-head"><span class="kicker">Students ki zubaani</span><h2 class="rv">Unse suno jo yeh course kar chuke hain</h2></div>
+  <div class="t-swipe" id="tswipe">
+    <div class="ph vert"><div><div class="play">▶</div><b>Video testimonial 1</b>30–60 sec</div></div>
+    <div class="ph vert"><div><div class="play">▶</div><b>Video testimonial 2</b>30–60 sec</div></div>
+    <div class="ph vert"><div><div class="play">▶</div><b>Video testimonial 3</b>30–60 sec</div></div>
+    <div class="ph vert"><div><div class="play">▶</div><b>Video testimonial 4</b>30–60 sec</div></div>
+  </div>
+  <div class="t-dots" id="tdots"></div>
+  <p class="swipe-hint">← Swipe karke aur dekho →</p>
+  <p class="rv" style="margin-top:16px;color:var(--muted)">⭐ Google rating: <b style="color:var(--ink)">[rating] · [reviews count] reviews</b> · <a href="#verify">Google pe dekho →</a></p>
+</div></section>
+
+<!-- MASTERPIECES -->
+<section class="band mp-sec"><div class="in">
+  <div class="sec-head"><span class="kicker">Hall of fame</span><h2 class="rv">Hamare Students ke Masterpieces 🏆</h2><p class="rv">Yeh sab hamare students hain, jinhone course complete karke yeh final result achieve kiya.</p></div>
+</div>
+  <div class="mrows">
+    <div class="marquee"><div class="track-m" id="m1"></div></div>
+    <div class="marquee"><div class="track-m rev" id="m2"></div></div>
+  </div>
+  <div class="in" style="text-align:center;margin-top:26px"><button class="btn btn-main" data-join>Agla masterpiece aapka ho →</button></div>
+</section>
+
+<!-- FOR ME -->
+<section class="tint"><div class="in">
+  <div class="sec-head"><span class="kicker">Is this for me?</span><h2 class="rv">Yeh course aapke liye hai agar...</h2></div>
+  <div class="fit">
+    <div class="y rv" style="--d:0">Kabhi drawing nahi ki? Zero se shuru.</div>
+    <div class="y rv" style="--d:1">Phone, tablet, laptop, sab pe chalega.</div>
+    <div class="y rv" style="--d:2">School, college ya job ke saath bhi.</div>
+    <div class="y rv" style="--d:3">Drawing ko career banana hai.</div>
+    <div class="n rv" style="--d:4">Bina practice shortcut chahiye? Not for you.</div>
+  </div>
+</div></section>
+
+<!-- HYBRID -->
+<section><div class="in">
+  <div class="sec-head"><span class="kicker">Hybrid model</span><h2 class="rv">Recorded Classes + LIVE Doubt Sessions</h2></div>
+  <div class="hyb">
+    <div class="hcard rec rv" style="--d:0">
+      <span class="pill">RECORDED</span>
+      <span class="big">🎥</span>
+      <h3>Apne time pe class lo</h3>
+      <p>Sabke paas har time free nahi hota. Subah 6 baje ho ya raat 11 baje, apne time pe class lo.</p>
+      <ul class="ticks"><li>Every day 1 new class unlock (Mon–Fri)</li><li>Pause, rewind, jitni baar chaho</li><li>Any device: phone, tablet, laptop, kahin bhi</li></ul>
+    </div>
+    <div class="hcard live rv" style="--d:1">
+      <span class="pill red">● LIVE</span>
+      <span class="big">🙋</span>
+      <h3>Doubts? Live poochho</h3>
+      <p class="q">"Sirf video dekhne hain to YouTube se seekh lete. Doubts kahan poochenge?"</p>
+      <div class="ans">
+        <b class="t">✅ Isiliye LIVE Q&amp;A classes, hafte mein 2 baar</b>
+        <ul>
+          <li>Apne doubts live poochho, apna kaam camera pe dikhao aur apna work check karao</li>
+          <li>Class attend nahi kar paaye? <b>Recording bhi milegi</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="extras rv"><span>📸 Homework upload</span><span>🤖 Instant AI feedback</span><span>👥 Batch community</span><span>🎓 Certificate</span></div>
+</div></section>
+
+<!-- VERIFY -->
+<section id="verify" class="tint"><div class="in">
+  <div class="sec-head"><span class="kicker">Don't trust us. Verify us.</span><h2 class="rv">Proof of Our Credibility 💯</h2><p class="rv">Hamare handles khud check karo 👇</p></div>
+  <div class="verify">
+    <a class="vcard rv" style="--d:0" href="https://www.youtube.com/@Artwala_Academy" target="_blank" rel="noopener"><span class="h"><svg aria-hidden="true"><use href="#i-yt"/></svg>YouTube</span><span>Artwala Academy · 1 Lakh+ subscribers</span><em>Channel dekho →</em></a>
+    <a class="vcard rv" style="--d:1" href="https://www.instagram.com/harsh_vardhan0.2/" target="_blank" rel="noopener"><span class="h"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram · Harsh</span><span>@harsh_vardhan0.2 · 2 Lakh+ followers</span><em>Profile dekho →</em></a>
+    <a class="vcard rv" style="--d:2" href="https://www.instagram.com/megha_sharma0.1/" target="_blank" rel="noopener"><span class="h"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram · Megha</span><span>@megha_sharma0.1 · <span data-megha>7K+</span> followers</span><em>Profile dekho →</em></a>
+    <a class="vcard rv" style="--d:3" href="https://www.facebook.com/artwalaacademy" target="_blank" rel="noopener"><span class="h"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</span><span>Artwala Academy · 49K followers</span><em>Page dekho →</em></a>
+    <a class="vcard rv" style="--d:4" href="https://www.google.com/search?q=Artwala+Academy" target="_blank" rel="noopener"><span class="h"><svg aria-hidden="true"><use href="#i-g"/></svg>Google</span><span>Search "Artwala Academy", reviews padho</span><em>Google pe dekho →</em></a>
+  </div>
+  <div class="t-grid" style="margin-top:18px">
+    <div class="ph video rv"><div><div class="play">▶</div><b>20M+ views wali Nose reel</b>Link aane pe yahan</div></div>
+    <div class="ph video rv" style="--d:1"><div><div class="play">▶</div><b>Sketching Class · 8.9 Lakh views</b>YouTube thumbnail + link</div></div>
+  </div>
+</div></section>
+
+<!-- MENTORS + MISSION -->
+<section><div class="in">
+  <div class="sec-head"><span class="kicker">Your mentors</span><h2 class="rv">Aapko kaun sikhayega</h2></div>
+  <div class="mentors">
+    <div class="mentor rv"><div class="ph"><div><b>Harsh ki photo</b>Kaam karte hue</div></div><span class="deg">B.F.A. · M.F.A. · CO-FOUNDER</span><h3>Harsh Vardhan Tengauria</h3><p>Visual artist. Portrait aur realistic drawing expert.</p></div>
+    <div class="mentor rv" style="--d:1"><div class="ph"><div><b>Megha ki photo</b>Kaam karte hue</div></div><span class="deg">B.F.A. · M.F.A. · CO-FOUNDER</span><h3>Megha Sharma</h3><p>Visual artist aur graphic designer. Painting aur fundamentals expert.</p></div>
+  </div>
+  <div class="mission rv">
+    <span class="kicker">Our dream &amp; aim</span>
+    <h3>India mein ek <em>Art Revolution</em> laana</h3>
+    <p>Aaj art ki value kam hoti ja rahi hai. Hum ise badalna chahte hain. Hamara sapna hai ki ghar-ghar, chhote se chhote gaon aur shehar tak art education pahunche.</p>
+    <p>Kyunki <b style="color:#fff">art sirf drawing nahi hai.</b> Design, fashion, animation, advertising, product, sab kuch art se shuru hota hai. Aur har bachche ko yeh raasta dikhna chahiye.</p>
+  </div>
+</div></section>
+
+<!-- CAREERS -->
+<section class="tint"><div class="in">
+  <div class="sec-head"><span class="kicker">Drawing se aage</span><h2 class="rv">Drawing se kya-kya ban sakte ho?</h2></div>
+  <div class="careers rv"><span>🎨 Illustrator</span><span>👗 Fashion designer</span><span>🎬 Animator</span><span>📦 Product designer</span><span>🏷️ Packaging designer</span><span>📢 Ad / graphic designer</span><span>✍️ Tattoo artist</span><span>🖼️ Commission artist</span><span>🏛️ Architect (NATA)</span><span>🎓 NID / NIFT / UCEED</span><span>👩‍🏫 Art teacher</span></div>
+  <div class="clarity rv"><span class="ic">🧭</span><div><b>Course ke saath career clarity bhi</b><p>Aage kya karna hai, kaunsa raasta sahi hai, hum guide karenge.</p></div></div>
+</div></section>
+
+<!-- PRICING -->
+<section class="band" id="pricing"><div class="in">
+  <div class="sec-head"><span class="kicker">Join the next batch</span><h2 class="rv"><span data-bl>Next Batch</span> starts <span class="date-pill">Monday, <span data-start>–</span></span></h2></div>
+  <div class="price-wrap">
+    <div class="pcard main rv">
+      <div class="ptimer"><span>Launch price ends in</span><span class="tm" data-timer>–</span></div>
+      <h3>Zero se Realistic Portrait · Basic</h3>
+      <div class="pprice"><b>₹1,499</b><s>₹1,999</s><small>= sirf ₹33 per class</small></div>
+      <div class="ladder">
+        <div class="done" data-founding hidden><span>Founding</span><b>₹999</b><span>sold out</span></div>
+        <div class="now"><span>Launch · now</span><b>₹1,499</b><span>till Sunday</span></div>
+        <div><span>Regular</span><b>₹1,999</b><span>coming</span></div>
+      </div>
+      <ul class="incl">
+        <li>45 recorded classes (every day 1 new class, Mon–Fri)</li>
+        <li>LIVE doubt sessions, hafte mein 2 baar</li>
+        <li>Homework upload + instant AI feedback</li>
+        <li>3 months course access</li>
+        <li>Career clarity guidance</li>
+        <li>Certificate on completion</li>
+      </ul>
+      <div class="seats"><span><span data-bl>Next Batch</span>: <b data-seats>[x]</b>/<span data-cap>200</span> seats filled</span><div class="track"><i data-bar style="width:0%"></i></div></div>
+      <button class="btn btn-main btn-wide pulse" data-join data-plan="basic">Join <span data-bl>Next Batch</span> @ ₹1,499 →</button>
+      <div class="pay-row"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Cards</span><span>🔒 Razorpay secured</span></div>
+    </div>
+    <div class="pcard pro rv" style="--d:1">
+      <span class="ribbon-pro">🔥 ONLY <span data-procap>25</span> SEATS</span>
+      <span class="pill">PRO · PERSONAL ATTENTION</span>
+      <h3>Sirf <span data-procap>25</span> students ka exclusive group</h3>
+      <div class="pprice"><b style="font-size:38px">₹3,999</b></div>
+      <ul class="incl">
+        <li>Basic ka sab kuch</li>
+        <li>Extra <b>Pro-only LIVE classes</b></li>
+        <li><b>Har artwork ka personal review</b></li>
+        <li>Doubts pe pehli priority</li>
+      </ul>
+      <button class="btn btn-pro btn-wide" data-join data-plan="pro">Join as Pro @ ₹3,999 →</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section><div class="in">
+  <div class="sec-head"><span class="kicker">FAQ</span><h2 class="rv">Aapke sawaal, hamare jawab</h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<!-- FINAL -->
+<section class="band final"><div class="in">
+  <span class="kicker"><span data-bl>Next Batch</span> · closes in <span class="tm" data-timer>–</span></span>
+  <h2 class="rv">45 classes baad, aapki pehli realistic portrait 🎨</h2>
+  <button class="btn btn-main pulse" data-join style="min-width:280px">Join Now @ ₹1,499 →</button>
+</div></section>
+
+</main>
+
+<footer><div class="in">
+  <a class="logo" href="#top" aria-label="Artwala Academy"><span class="w"><span class="a">ART</span><span class="b" style="color:#fff">WALA</span></span><span class="c">ACADEMY</span></a>
+  <p>Artwala Academy · Co-founded by Harsh Vardhan Tengauria &amp; Megha Sharma</p>
+  <p>Email: <span style="user-select:all">artwalaacademy@gmail.com</span> · <span class="todo">GSTIN: [add] · Registered address: [add] · Phone: [add]</span></p>
+  <div class="links"><a href="#refund">Refund Policy</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#contact">Contact</a></div>
+  <p>© 2026 Artwala Academy</p>
+</div></footer>
+
+<div class="toast off" id="toast" role="status">
+  <span class="em">👀</span>
+  <span><b>Pehle free demo dekh lo!</b><a href="#demo" id="toast-go">Dekho hum kaise sikhate hain →</a></span>
+  <button class="x" id="toast-x" aria-label="Close">×</button>
+</div>
+
+<div class="sticky"><div class="row">
+  <div class="p"><b>₹1,499 <s style="font-size:13px;opacity:.6;font-weight:500">₹1,999</s></b><small><span data-bl>Next Batch</span> · closes in <span data-timer>–</span></small></div>
+  <button class="btn btn-main" data-join>Join Now →</button>
+</div></div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="co-title">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="steps"><i data-s="1"></i><i data-s="2"></i><i data-s="3"></i></div>
+
+    <form id="step1" novalidate>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h3 id="co-title"><span data-bl>Next Batch</span> join karo</h3>
+        <div class="plan">
+          <label><input type="radio" name="plan" value="basic" id="plan-basic" checked> Basic <span class="pp">₹1,499</span></label>
+          <label><input type="radio" name="plan" value="pro" id="plan-pro"> Pro · only <span data-procap>25</span> seats <span class="pp">₹3,999</span></label>
+        </div>
+        <label for="f-name">Aapka naam<input id="f-name" name="name" autocomplete="name" placeholder="Jaise: Pooja Sharma" required></label>
+        <label for="f-phone">WhatsApp number<input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit number" maxlength="10" required></label>
+        <label for="f-email">Email (invoice ke liye)<input id="f-email" name="email" type="email" autocomplete="email" placeholder="aap@gmail.com" required></label>
+        <label style="flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;font-size:13px;color:var(--muted)"><input type="checkbox" id="f-consent" checked style="width:auto;margin-top:3px"> Artwala Academy mujhe course updates aur offers ke liye WhatsApp/call kar sakti hai.</label>
+        <p class="err" id="err1" hidden></p>
+        <button class="btn btn-main btn-wide" type="submit">Continue to payment →</button>
+        <p class="note-sm">🔒 Aapki details safe hain. Hum spam nahi karte.</p>
+      </div>
+    </form>
+
+    <div id="step2" hidden style="display:flex;flex-direction:column;gap:14px">
+      <h3>Payment</h3>
+      <div class="sum"><div><span id="sum-plan">Basic plan</span><b id="sum-price">₹1,499</b></div><div><span>Batch</span><span><span data-bl>Next Batch</span> · <span data-start>–</span></span></div><div><span>Naam</span><span id="sum-name">–</span></div></div>
+      <button class="btn btn-main btn-wide" id="pay">Pay <span id="pay-amt">₹1,499</span> with UPI / Card →</button>
+      <p class="note-sm">🔒 100% secure payment via Razorpay · GST invoice email pe aayega</p>
+      <button class="linkbtn" style="color:var(--muted)" data-back>← Details badlo</button>
+    </div>
+
+    <div id="step3" hidden class="welcome" style="display:flex;flex-direction:column;gap:12px">
+      <h3>🎉 Welcome to Artwala Academy!</h3>
+      <p>Aapka seat confirm ho gaya. Ab bas 3 kaam:</p>
+      <ol><li>Artwala Academy app download karo</li><li>Isi WhatsApp number se login karo</li><li>Class 1 Monday, <span data-start>–</span> ko unlock hogi</li></ol>
+      <p class="note-sm">Yahi steps aapke WhatsApp aur email pe bhi bhej diye gaye hain.</p>
+      <button class="btn btn-main btn-wide" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---- Config: update every batch. Keep every number true.
+  const BATCH_NO = null;         // e.g. 1 → shows "Batch 1". null → "Next Batch"
+  const FOUNDING_SOLD = false;   // true only after the ₹999 founding seats are really sold out
+  const SEATS_FILLED = null;     // real number, e.g. 137
+  const SEATS_CAP = 200;
+  const PRO_CAP = 25;
+  const MEGHA_FOLLOWERS = '7K+'; // update to the current number
+
+  // ---- Batch dates: enrollment closes Sunday 23:59 IST, batch starts next Monday. Same for every visitor.
+  const IST = 330 * 60000;
+  function closeTs(){
+    const ist = new Date(Date.now() + IST);
+    const d = new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), 23, 59, 0));
+    d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7));
+    if (d.getTime() <= ist.getTime()) d.setUTCDate(d.getUTCDate() + 7);
+    return d.getTime() - IST;
+  }
+  const close = closeTs();
+  const start = new Date(close + IST + 60000);
+  const startTxt = start.toLocaleDateString('en-IN', { day:'numeric', month:'short', timeZone:'UTC' });
+  const setAll = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
+  setAll('[data-start]', startTxt);
+  setAll('[data-bl]', BATCH_NO ? 'Batch ' + BATCH_NO : 'Next Batch');
+  setAll('[data-cap]', SEATS_CAP);
+  setAll('[data-procap]', PRO_CAP);
+  setAll('[data-megha]', MEGHA_FOLLOWERS);
+  if (SEATS_FILLED != null) setAll('[data-seats]', SEATS_FILLED);
+  document.querySelectorAll('[data-founding]').forEach(e => e.hidden = !FOUNDING_SOLD);
+  const timers = document.querySelectorAll('[data-timer]');
+  function tick(){
+    let ms = Math.max(0, close - Date.now());
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1e3);
+    const p = n => String(n).padStart(2, '0');
+    const t = (d ? d + 'd ' : '') + p(h) + 'h ' + p(m) + 'm ' + p(s) + 's';
+    timers.forEach(e => e.textContent = t);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- Masterpieces marquee (placeholders until real photos)
+  function cards(n, off){
+    let h = '';
+    for (let i = 0; i < n; i++) h += '<div class="mp"><div class="ph"><div><b>📸 Student #' + (i + 1 + off) + '</b>Final artwork haath mein liye</div></div><small>[Naam] · Batch [x]</small></div>';
+    return h + h;
+  }
+  document.getElementById('m1').innerHTML = cards(8, 0);
+  document.getElementById('m2').innerHTML = cards(8, 8);
+
+  // ---- FAQ
+  const faq = [
+    ['Kya classes live hain?', 'Classes recorded hain, apne time pe dekho. Doubts ke liye hafte mein 2 baar LIVE sessions, aur miss hua to recording milegi.'],
+    ['YouTube se kyun nahi seekh lein?', 'YouTube pe koi order, homework ya doubt poochne ki jagah nahi. Yahan step-by-step classes, feedback aur live doubt sessions hain.'],
+    ['Kabhi drawing nahi ki, kar paunga?', 'Bilkul. Course pencil pakadne se shuru hota hai.'],
+    ['Roz kitna time dena hoga?', 'Class 20–30 min, aur kam se kam 1 ghanta practice.'],
+    ['Access kitne din rahega?', '3 months. Phone, tablet, laptop, sab pe chalega.'],
+    ['Basic aur Pro mein kya farak hai?', 'Pro mein sirf 25 students hote hain: extra live classes, har artwork ka personal review aur personal guidance.'],
+    ['Kya refund milta hai?', 'Digital course hai, isliye purchase ke baad refund nahi hota. Pehle free demo zaroor dekho.'],
+    ['Payment safe hai? Certificate milega?', 'Haan, payment Razorpay se 100% safe hai. Course complete hote hi certificate app mein milega.']
+  ];
+  document.getElementById('faq').innerHTML = faq.map(f => '<details><summary>' + f[0] + '</summary><div class="acc-body">' + f[1] + '</div></details>').join('');
+
+  // ---- Scroll animations (content is visible without JS; this only adds motion)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce){
+    document.documentElement.classList.add('anim');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on'); io.unobserve(e.target);
+      const c = e.target.querySelector('[data-count]'); if (c) countUp(c);
+      if (e.target.classList.contains('pcard') && SEATS_FILLED != null) document.querySelectorAll('[data-bar]').forEach(b => b.style.width = Math.min(100, SEATS_FILLED / SEATS_CAP * 100) + '%');
+    }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv, .pop, .wordline').forEach(el => io.observe(el));
+    setTimeout(() => document.querySelectorAll('.rv, .pop, .wordline').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('on'); }), 1500);
+  } else if (SEATS_FILLED != null){
+    document.querySelectorAll('[data-bar]').forEach(b => b.style.width = Math.min(100, SEATS_FILLED / SEATS_CAP * 100) + '%');
+  }
+  function countUp(el){
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    (function f(t){ const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+
+  // ---- Testimonial carousel dots
+  const ts = document.getElementById('tswipe'), td = document.getElementById('tdots');
+  if (ts && td){
+    const items = [...ts.children];
+    td.innerHTML = items.map(() => '<i></i>').join('');
+    const dots = [...td.children];
+    const mark = () => {
+      const mid = ts.scrollLeft + ts.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      items.forEach((it, i) => { const d = Math.abs(it.offsetLeft - ts.offsetLeft + it.offsetWidth / 2 - mid); if (d < bd){ bd = d; best = i; } });
+      dots.forEach((d, i) => d.classList.toggle('on', i === best));
+    };
+    ts.addEventListener('scroll', mark, { passive: true }); mark();
+  }
+
+  // ---- Bottom bar: stays out of the way while the hero (with its own Join button) is on screen
+  const sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window && sticky && hero){
+    new IntersectionObserver(([e]) => sticky.classList.toggle('away', e.isIntersecting), { threshold: .25 }).observe(hero);
+  }
+
+  // ---- Free demo toast: slides in once after 35% scroll
+  const toast = document.getElementById('toast');
+  let toastDone = false;
+  try { toastDone = sessionStorage.getItem('aw-toast') === '1'; } catch(e){}
+  function hideToast(){ toast.classList.add('off'); toastDone = true; try { sessionStorage.setItem('aw-toast','1'); } catch(e){} }
+  addEventListener('scroll', () => {
+    if (toastDone) return;
+    const p = scrollY / (document.documentElement.scrollHeight - innerHeight);
+    const demo = document.getElementById('demo').getBoundingClientRect();
+    if (p > .35 && !(demo.top < innerHeight && demo.bottom > 0)) toast.classList.remove('off');
+  }, { passive: true });
+  document.getElementById('toast-x').addEventListener('click', hideToast);
+  document.getElementById('toast-go').addEventListener('click', hideToast);
+
+  // ---- Modals
+  const co = document.getElementById('checkout');
+  const s1 = document.getElementById('step1'), s2 = document.getElementById('step2'), s3 = document.getElementById('step3');
+  let lastFocus = null;
+  function show(step){
+    s1.hidden = step !== 1; s2.hidden = step !== 2; s3.hidden = step !== 3;
+    co.querySelectorAll('.steps i').forEach(i => i.classList.toggle('on', +i.dataset.s <= step));
+  }
+  function open(m){ lastFocus = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; const f = m.querySelector('input,button:not(.x)'); f && f.focus(); }
+  function shut(){ co.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+  document.querySelectorAll('[data-join]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.plan === 'pro') document.getElementById('plan-pro').checked = true;
+    else if (b.dataset.plan === 'basic') document.getElementById('plan-basic').checked = true;
+    show(1); open(co);
+  }));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', shut));
+  co.addEventListener('click', e => { if (e.target === co) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+  s1.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = s1.name.value.trim(), phone = s1.phone.value.trim(), email = s1.email.value.trim();
+    const err = document.getElementById('err1');
+    let msg = '';
+    if (!name) msg = 'Apna naam likho.';
+    else if (!/^[6-9]\d{9}$/.test(phone)) msg = 'Sahi 10 digit WhatsApp number daalo (6, 7, 8 ya 9 se shuru).';
+    else if (!/^\S+@\S+\.\S+$/.test(email)) msg = 'Sahi email daalo, jaise aap@gmail.com.';
+    err.textContent = msg; err.hidden = !msg;
+    if (msg) return;
+    // Lead is captured here, before payment. Connect to backend / Google Sheet.
+    const pro = document.getElementById('plan-pro').checked;
+    document.getElementById('sum-plan').textContent = pro ? 'Pro plan' : 'Basic plan';
+    document.getElementById('sum-price').textContent = pro ? '₹3,999' : '₹1,499';
+    document.getElementById('pay-amt').textContent = pro ? '₹3,999' : '₹1,499';
+    document.getElementById('sum-name').textContent = name;
+    show(2);
+  });
+  document.querySelector('[data-back]').addEventListener('click', () => show(1));
+  // Razorpay Checkout opens here in the live version; preview jumps to the welcome step.
+  document.getElementById('pay').addEventListener('click', () => show(3));
+
+})();
+</script>
+</body></html>
