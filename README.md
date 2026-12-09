@@ -49,7 +49,9 @@ Payments need Razorpay **test** keys in `.env` — see [docs/RAZORPAY.md](docs/R
 | `npm run test:visual:baseline` | Re-capture reference screenshots from the original HTML |
 | `npm run db:migrate` | Create a new migration after editing `prisma/schema.prisma` |
 | `npm run check:readiness` | Lists everything still missing before go-live |
+## Testing
 
+ Works only on local Environment
 ## Documentation
 
 - [docs/SETUP.md](docs/SETUP.md) — local setup, step by step (beginner friendly)
