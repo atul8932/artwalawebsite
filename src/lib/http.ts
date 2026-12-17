@@ -56,7 +56,16 @@ export function fail(err: AppError, requestId: string) {
   );
 }
 
+/**
+ * Visitor IP for rate limiting. Behind Cloudflare every request arrives from a Cloudflare address, so we
+ * use CF-Connecting-IP — but only when BEHIND_CLOUDFLARE=true, because otherwise anyone could forge that
+ * header by calling the origin directly.
+ */
 export function clientIp(req: Request): string {
+  if (env().BEHIND_CLOUDFLARE === 'true') {
+    const cf = req.headers.get('cf-connecting-ip')?.trim();
+    if (cf && cf.length <= 45) return cf;
+  }
   const fwd = req.headers.get('x-forwarded-for');
   return (fwd?.split(',')[0] ?? req.headers.get('x-real-ip') ?? 'unknown').trim();
 }

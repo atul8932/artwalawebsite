@@ -83,3 +83,12 @@ deploys `main` to production and every PR to a preview (staging) URL.
 * Landing page is static at the edge (ISR) — launch-day traffic mostly never reaches the database.
 * Keep `DATABASE_POOL_MAX` small (3–5) per instance and use the provider's pooler.
 * Seat allocation serialises only per batch row; it comfortably handles hundreds of checkouts per minute.
+
+## Hosting on Render (+ Cloudflare) — notes
+
+* **Crons:** `vercel.json` is ignored on Render. Use a free external scheduler (e.g. cron-job.org) with
+  `GET https://<domain>/api/cron/reconcile` every 5 min and `GET https://<domain>/api/cron/jobs` every 2 min,
+  sending the header `Authorization: Bearer <CRON_SECRET>` (set `CRON_SECRET` in Render's environment).
+* **Cloudflare proxy (your own account):** set `BEHIND_CLOUDFLARE=true` in the environment so rate limits use the
+  real visitor IP (`CF-Connecting-IP`). Leave it unset when the site is not proxied through Cloudflare.
+  SSL/TLS mode must be *Full (strict)*; add a WAF skip rule for `/api/webhooks/razorpay`.

@@ -24,6 +24,8 @@ const schema = z.object({
   RAZORPAY_KEY_ID: optional,
   RAZORPAY_KEY_SECRET: optional,
   RAZORPAY_WEBHOOK_SECRET: optional,
+  // Set to 'true' ONLY when the domain is proxied through Cloudflare: then CF-Connecting-IP is the visitor IP.
+  BEHIND_CLOUDFLARE: optional,
   RAZORPAY_API_BASE: z.string().url().default('https://api.razorpay.com'),
 
   AUTH_SECRET: optional,
