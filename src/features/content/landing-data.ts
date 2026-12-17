@@ -1,16 +1,16 @@
 import 'server-only';
 import { logger } from '@/lib/logger';
 import {
-  getPublicAvailability,
-  getPublicBatch,
+  loadPublicAvailability,
+  loadPublicBatch,
   type PublicAvailability,
   type PublicBatch,
 } from '@/features/batches/service';
 import {
-  getMentors,
-  getPublishedArtworks,
-  getPublishedTestimonials,
-  getSiteContent,
+  loadMentors,
+  loadPublishedArtworks,
+  loadPublishedTestimonials,
+  loadSiteContentFresh,
   type PublicArtwork,
   type PublicMentor,
   type PublicTestimonial,
@@ -71,16 +71,18 @@ async function safe<T>(label: string, p: Promise<T>, fallback: T): Promise<[T, b
   }
 }
 
+// Reads the database directly, not Redis: the Redis client's fetches are `no-store`, which would make
+// Next.js re-render the page on every visit. The page itself is the cache (`revalidate = 30`).
 export async function getLandingData(): Promise<LandingData> {
   const [[content], [batch, batchOk], [testimonials], [artworks], [mentors]] = await Promise.all([
-    safe('content', getSiteContent(), DEFAULT_SITE_CONTENT),
-    safe('batch', getPublicBatch(), null),
-    safe('testimonials', getPublishedTestimonials(), []),
-    safe('artworks', getPublishedArtworks(), { beforeAfter: [], masterpieces: [] }),
-    safe('mentors', getMentors(), []),
+    safe('content', loadSiteContentFresh(), DEFAULT_SITE_CONTENT),
+    safe('batch', loadPublicBatch(), null),
+    safe('testimonials', loadPublishedTestimonials(), []),
+    safe('artworks', loadPublishedArtworks(), { beforeAfter: [], masterpieces: [] }),
+    safe('mentors', loadMentors(), []),
   ]);
   const b = batch ?? fallbackBatch();
-  const [availability] = batch ? await safe('availability', getPublicAvailability(batch.id), null) : [null];
+  const [availability] = batch ? await safe('availability', loadPublicAvailability(batch.id), null) : [null];
   return {
     content,
     batch: b,

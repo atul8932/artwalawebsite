@@ -74,58 +74,52 @@ export interface PublicMentor {
   photoAlt: string | null;
 }
 
-export function getPublishedTestimonials(): Promise<PublicTestimonial[]> {
-  return cached(CacheKeys.testimonials, env().CACHE_TTL_TESTIMONIALS, () =>
-    db().testimonial.findMany({
-      where: { isPublished: true },
-      orderBy: { sortOrder: 'asc' },
-      take: 12,
-      select: { id: true, studentName: true, videoUrl: true, posterUrl: true, caption: true },
-    }),
-  );
-}
-
-/** Only artworks whose student consented to public display are ever shown. */
-export function getPublishedArtworks(): Promise<{
-  beforeAfter: PublicArtwork[];
-  masterpieces: PublicArtwork[];
-}> {
-  return cached(CacheKeys.artworks, env().CACHE_TTL_TESTIMONIALS, async () => {
-    const rows = await db().studentArtwork.findMany({
-      where: { isPublished: true, consentConfirmed: true },
-      orderBy: { sortOrder: 'asc' },
-      take: 120,
-    });
-    const pick = (r: (typeof rows)[number]): PublicArtwork => ({
-      id: r.id,
-      studentName: r.studentName,
-      age: r.age,
-      city: r.city,
-      batchLabel: r.batchLabel,
-      imageUrl: r.imageUrl,
-      beforeImageUrl: r.beforeImageUrl,
-      imageAlt: r.imageAlt,
-    });
-    return {
-      beforeAfter: rows
-        .filter((r) => r.kind === 'BEFORE_AFTER' && r.beforeImageUrl)
-        .map(pick)
-        .slice(0, 6),
-      masterpieces: rows
-        .filter((r) => r.kind === 'MASTERPIECE')
-        .map(pick)
-        .slice(0, 40),
-    };
+export function loadPublishedTestimonials(): Promise<PublicTestimonial[]> {
+  return db().testimonial.findMany({
+    where: { isPublished: true },
+    orderBy: { sortOrder: 'asc' },
+    take: 12,
+    select: { id: true, studentName: true, videoUrl: true, posterUrl: true, caption: true },
   });
 }
 
-export function getMentors(): Promise<PublicMentor[]> {
-  return cached(CacheKeys.mentors, env().CACHE_TTL_COURSE, () =>
-    db().mentor.findMany({
-      orderBy: { sortOrder: 'asc' },
-      select: { slug: true, name: true, degrees: true, bio: true, photoUrl: true, photoAlt: true },
-    }),
-  );
+/** Only artworks whose student consented to public display are ever shown. */
+export async function loadPublishedArtworks(): Promise<{
+  beforeAfter: PublicArtwork[];
+  masterpieces: PublicArtwork[];
+}> {
+  const rows = await db().studentArtwork.findMany({
+    where: { isPublished: true, consentConfirmed: true },
+    orderBy: { sortOrder: 'asc' },
+    take: 120,
+  });
+  const pick = (r: (typeof rows)[number]): PublicArtwork => ({
+    id: r.id,
+    studentName: r.studentName,
+    age: r.age,
+    city: r.city,
+    batchLabel: r.batchLabel,
+    imageUrl: r.imageUrl,
+    beforeImageUrl: r.beforeImageUrl,
+    imageAlt: r.imageAlt,
+  });
+  return {
+    beforeAfter: rows
+      .filter((r) => r.kind === 'BEFORE_AFTER' && r.beforeImageUrl)
+      .map(pick)
+      .slice(0, 6),
+    masterpieces: rows
+      .filter((r) => r.kind === 'MASTERPIECE')
+      .map(pick)
+      .slice(0, 40),
+  };
+}
+
+export function loadMentors(): Promise<PublicMentor[]> {
+  return db().mentor.findMany({
+    orderBy: { sortOrder: 'asc' },
+    select: { slug: true, name: true, degrees: true, bio: true, photoUrl: true, photoAlt: true },
+  });
 }
 
 export async function invalidateContentCaches() {

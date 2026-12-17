@@ -26,7 +26,7 @@ import { DELETE as deleteApi, PATCH as patchApi } from '@/app/api/admin/media/[i
 import { PATCH as contentPatch } from '@/app/api/admin/content/route';
 import { POST as collections } from '@/app/api/admin/content/collections/route';
 import { GET as serveMedia } from '@/app/media/[...path]/route';
-import { getPublishedArtworks } from '@/features/content/service';
+import { loadPublishedArtworks } from '@/features/content/service';
 import { png } from '../helpers/media-bytes';
 
 let dir: string;
@@ -192,7 +192,7 @@ describe('media library', () => {
     expect(created.status).toBe(200);
     expect(created.json.data.created).toBe(3);
     const ids: string[] = created.json.data.ids;
-    expect((await getPublishedArtworks()).masterpieces.map((m) => m.studentName)).toEqual(['S0', 'S1', 'S2']);
+    expect((await loadPublishedArtworks()).masterpieces.map((m) => m.studentName)).toEqual(['S0', 'S1', 'S2']);
 
     const r = await collections(
       req('/api/admin/content/collections', {
@@ -201,7 +201,7 @@ describe('media library', () => {
       ctx(),
     );
     expect(r.status).toBe(200);
-    expect((await getPublishedArtworks()).masterpieces.map((m) => m.studentName)).toEqual(['S2', 'S0', 'S1']);
+    expect((await loadPublishedArtworks()).masterpieces.map((m) => m.studentName)).toEqual(['S2', 'S0', 'S1']);
 
     // publishing without the student's consent is still refused in bulk
     const bad = await collections(

@@ -164,7 +164,7 @@ export interface PublicAvailability {
   proAvailable: boolean;
 }
 
-async function loadPublicBatch(): Promise<PublicBatch | null> {
+export async function loadPublicBatch(): Promise<PublicBatch | null> {
   const now = new Date();
   const b = await findDisplayBatch(db(), now);
   if (!b) return null;
@@ -206,21 +206,25 @@ export function getPublicBatch(): Promise<PublicBatch | null> {
   return cached(CacheKeys.currentBatch, Math.min(env().CACHE_TTL_AVAILABILITY * 3, 60), loadPublicBatch);
 }
 
-export async function getPublicAvailability(batchId: string): Promise<PublicAvailability | null> {
-  return cached(CacheKeys.availability(batchId), env().CACHE_TTL_AVAILABILITY, async () => {
-    const b = await db().batch.findUnique({ where: { id: batchId } });
-    if (!b) return null;
-    const usage = await loadSeatUsage(db(), b.id);
-    const a = availabilityFor(b, usage);
-    return {
-      batchId: b.id,
-      filled: a.filled,
-      totalCapacity: b.totalCapacity,
-      proRemaining: a.proRemaining,
-      basicAvailable: a.basicAvailable && b.basicActive,
-      proAvailable: a.proAvailable && b.proActive,
-    };
-  });
+export async function loadPublicAvailability(batchId: string): Promise<PublicAvailability | null> {
+  const b = await db().batch.findUnique({ where: { id: batchId } });
+  if (!b) return null;
+  const usage = await loadSeatUsage(db(), b.id);
+  const a = availabilityFor(b, usage);
+  return {
+    batchId: b.id,
+    filled: a.filled,
+    totalCapacity: b.totalCapacity,
+    proRemaining: a.proRemaining,
+    basicAvailable: a.basicAvailable && b.basicActive,
+    proAvailable: a.proAvailable && b.proActive,
+  };
+}
+
+export function getPublicAvailability(batchId: string): Promise<PublicAvailability | null> {
+  return cached(CacheKeys.availability(batchId), env().CACHE_TTL_AVAILABILITY, () =>
+    loadPublicAvailability(batchId),
+  );
 }
 
 export async function invalidateBatchCaches(batchId?: string) {
