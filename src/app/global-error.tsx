@@ -6,7 +6,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
       <body style={{ fontFamily: 'system-ui, sans-serif', padding: 24 }}>
         <h1>Kuch gadbad ho gayi</h1>
         <p>
-          Please page reload karo. Agar payment kiya tha to woh safe hai — confirmation email/WhatsApp pe
+          Please page reload karo. Agar payment kiya tha to woh safe hai — confirmation WhatsApp pe
           aayega.
         </p>
         <button
