@@ -52,6 +52,7 @@ export function DocPage({
 /** Renders a configured value, or a clearly flagged placeholder (never an invented value). */
 export function V({ value, label }: { value: string | null | undefined; label: string }) {
   if (value) return <>{value}</>;
+  if (!showPlaceholders()) return null; // never show "[add in /admin/content]" to the public in production
   return <span className="placeholder">[{label} — add in /admin/content]</span>;
 }
 

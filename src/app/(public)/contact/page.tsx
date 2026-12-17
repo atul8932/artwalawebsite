@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { DocPage, V } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
 import { telHref, whatsappHref } from '@/utils/phone';
+import { showPlaceholders } from '@/config/site';
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -41,23 +42,36 @@ export default async function ContactPage() {
           <V value={null} label="WhatsApp number" />
         )}
       </p>
-      <h2>Registered business</h2>
-      <p>
-        <V value={b.legalName} label="registered business name" />
-        <br />
-        <V value={b.registeredAddress} label="registered address" />
-        {b.gstin && c.tax.gstRegistered ? (
-          <>
+      {(b.legalName || b.registeredAddress || (b.gstin && c.tax.gstRegistered) || showPlaceholders()) && (
+        <>
+          <h2>Registered business</h2>
+          <p>
+            <V value={b.legalName} label="registered business name" />
             <br />
-            GSTIN: {b.gstin}
-          </>
-        ) : null}
-      </p>
-      <h2>Grievance Officer</h2>
-      <p>
-        <V value={b.grievanceOfficerName} label="name" /> ·{' '}
-        <V value={b.grievanceOfficerEmail} label="email" />
-      </p>
+            <V value={b.registeredAddress} label="registered address" />
+            {b.gstin && c.tax.gstRegistered ? (
+              <>
+                <br />
+                GSTIN: {b.gstin}
+              </>
+            ) : null}
+          </p>
+        </>
+      )}
+      {(b.grievanceOfficerName || b.grievanceOfficerEmail || showPlaceholders()) && (
+        <>
+          <h2>Grievance Officer</h2>
+          <p>
+            <V value={b.grievanceOfficerName} label="name" />
+            {b.grievanceOfficerName && b.grievanceOfficerEmail ? ' · ' : null}
+            {b.grievanceOfficerEmail ? (
+              <a href={`mailto:${b.grievanceOfficerEmail}`}>{b.grievanceOfficerEmail}</a>
+            ) : (
+              <V value={null} label="email" />
+            )}
+          </p>
+        </>
+      )}
       <h2>Payment issue?</h2>
       <p>
         Apna Razorpay Payment ID (pay_…) ya Enrollment ID email mein zaroor likho, taaki hum jaldi check kar
