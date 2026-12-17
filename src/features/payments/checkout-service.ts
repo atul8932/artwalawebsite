@@ -4,7 +4,7 @@ import { Errors, AppError } from '@/lib/http';
 import { randomToken, sha256Hex, hashIp } from '@/lib/security/crypto';
 import { signToken, verifyToken } from '@/lib/security/signed-token';
 import { logger } from '@/lib/logger';
-import { razorpay, RazorpayError } from '@/lib/razorpay/client';
+import { razorpay, razorpayMode, RazorpayError } from '@/lib/razorpay/client';
 import {
   availabilityFor,
   batchLabel,
@@ -294,6 +294,7 @@ export async function createPaymentOrder(
           currency: 'INR',
           receipt: 'aw_' + randomToken(9),
           idempotencyKey,
+          livemode: razorpayMode() === 'live',
           status: 'CREATING',
         },
         include: { reservation: true },

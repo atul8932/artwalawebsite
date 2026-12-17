@@ -4,6 +4,10 @@ import { db } from '@/lib/database/prisma';
 import { availabilityFor, batchLabel, loadSeatUsage } from '@/features/batches/service';
 import { istDayKey } from '@/utils/time';
 import type { Prisma } from '@/generated/prisma/client';
+import { razorpayMode } from '@/lib/razorpay/client';
+
+/** Admin only shows data for the Razorpay mode this server runs in, so test payments never mix with live ones. */
+const liveOrders = (): Prisma.OrderWhereInput => ({ livemode: razorpayMode() === 'live' });
 
 export const listQuerySchema = z.object({
   q: z.string().trim().max(100).optional(),
@@ -48,16 +52,20 @@ export async function dashboardStats() {
     pendingProvisioning,
   ] = await Promise.all([
     db().payment.aggregate({
-      where: { status: { in: ['CAPTURED', 'PARTIALLY_REFUNDED', 'REFUNDED'] } },
+      where: { status: { in: ['CAPTURED', 'PARTIALLY_REFUNDED', 'REFUNDED'] }, order: liveOrders() },
       _sum: { amountPaise: true },
     }),
     db().refund.aggregate({
-      where: { status: 'PROCESSED' },
+      where: { status: 'PROCESSED', payment: { order: liveOrders() } },
       _sum: { amountPaise: true },
       _count: { _all: true },
     }),
-    db().payment.groupBy({ by: ['status'], _count: { _all: true } }),
-    db().enrollment.groupBy({ by: ['plan'], where: { status: 'CONFIRMED' }, _count: { _all: true } }),
+    db().payment.groupBy({ by: ['status'], where: { order: liveOrders() }, _count: { _all: true } }),
+    db().enrollment.groupBy({
+      by: ['plan'],
+      where: { status: 'CONFIRMED', order: liveOrders() },
+      _count: { _all: true },
+    }),
     db().lead.count(),
     db().lead.count({ where: { status: 'CONVERTED' } }),
     db().batch.findMany({
@@ -66,18 +74,23 @@ export async function dashboardStats() {
       take: 6,
     }),
     db().enrollment.findMany({
-      where: { createdAt: { gte: since30 } },
+      where: { createdAt: { gte: since30 }, order: liveOrders() },
       select: { createdAt: true, amountPaise: true, plan: true },
     }),
-    db().order.count({ where: { status: 'NEEDS_REVIEW' } }),
+    db().order.count({ where: { status: 'NEEDS_REVIEW', ...liveOrders() } }),
     db().notificationJob.count({ where: { status: 'DEAD' } }),
     db().webhookEvent.count({ where: { status: 'FAILED' } }),
     db().enrollment.count({
-      where: { provisioningStatus: { in: ['PENDING', 'FAILED'] }, status: 'CONFIRMED' },
+      where: {
+        provisioningStatus: { in: ['PENDING', 'FAILED'] },
+        status: 'CONFIRMED',
+        order: liveOrders(),
+      },
     }),
   ]);
   const pendingOrders = await db().order.count({
     where: {
+      ...liveOrders(),
       status: { in: ['CREATED', 'ATTEMPTED'] },
       reservation: { status: 'ACTIVE', expiresAt: { gt: now } },
     },
@@ -89,7 +102,7 @@ export async function dashboardStats() {
     batches.map(async (b) => {
       const [sum, usage] = await Promise.all([
         db().enrollment.aggregate({
-          where: { batchId: b.id, status: 'CONFIRMED' },
+          where: { batchId: b.id, status: 'CONFIRMED', order: liveOrders() },
           _sum: { amountPaise: true },
           _count: { _all: true },
         }),
@@ -120,9 +133,10 @@ export async function dashboardStats() {
     }
   }
   const monthlyRows = await db().$queryRaw<{ month: string; enrollments: bigint; revenue: bigint }[]>`
-    SELECT to_char(date_trunc('month', "createdAt" AT TIME ZONE 'Asia/Kolkata'), 'YYYY-MM') AS month,
-           count(*) AS enrollments, coalesce(sum("amountPaise"),0) AS revenue
-    FROM "Enrollment" WHERE "createdAt" > now() - interval '12 months'
+    SELECT to_char(date_trunc('month', e."createdAt" AT TIME ZONE 'Asia/Kolkata'), 'YYYY-MM') AS month,
+           count(*) AS enrollments, coalesce(sum(e."amountPaise"),0) AS revenue
+    FROM "Enrollment" e JOIN "Order" o ON o.id = e."orderId"
+    WHERE e."createdAt" > now() - interval '12 months' AND o."livemode" = ${razorpayMode() === 'live'}
     GROUP BY 1 ORDER BY 1`;
 
   return {
@@ -152,6 +166,7 @@ export async function dashboardStats() {
 
 export async function listStudents(q: ListQuery) {
   const where: Prisma.EnrollmentWhereInput = {
+    order: liveOrders(),
     ...(q.plan ? { plan: q.plan } : {}),
     ...(q.batchId ? { batchId: q.batchId } : {}),
     ...(q.status ? { status: q.status as never } : {}),
@@ -242,6 +257,7 @@ export async function listLeads(q: ListQuery) {
 
 export async function listPayments(q: ListQuery) {
   const where: Prisma.OrderWhereInput = {
+    ...liveOrders(),
     razorpayOrderId: { not: null },
     ...(q.status ? { status: q.status as never } : {}),
     ...(q.plan ? { plan: q.plan } : {}),

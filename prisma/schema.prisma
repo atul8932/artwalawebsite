@@ -327,6 +327,8 @@ model Order {
   currency          String          @default("INR")
   receipt           String          @unique
   razorpayOrderId   String?         @unique
+  // true = created with live Razorpay keys (rzp_live_), false = test keys. Admin only shows the current mode.
+  livemode          Boolean         @default(false)
   status            OrderStatus     @default(CREATING)
   idempotencyKey    String          @unique
   reviewReason      String?
@@ -338,6 +340,7 @@ model Order {
 
   @@index([status, createdAt])
   @@index([checkoutSessionId])
+  @@index([livemode, createdAt])
 }
 
 model Payment {

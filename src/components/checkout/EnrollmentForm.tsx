@@ -107,12 +107,6 @@ export function EnrollmentForm({
             padh li hai aur accept karta/karti hoon.
           </span>
         </label>
-        <label className="chk" htmlFor="f-consent">
-          <input type="checkbox" id="f-consent" {...register('marketingConsent')} />
-          <span>
-            (Optional) Artwala Academy mujhe course updates aur offers ke liye WhatsApp/call kar sakti hai.
-          </span>
-        </label>
         <p className="err" id="err1" role="alert" hidden={!msg}>
           {msg}
         </p>
