@@ -14,8 +14,8 @@ export function HeroSection({ data }: { data: LandingData }) {
   const heroFallback = (
     <div>
       <div className="play">▶</div>
-      <b>90 sec hero video</b>Harsh camera pe → students ka pehla vs final portrait → &quot;Batch Monday
-      se&quot;
+      <b>90 sec hero video</b>Harsh camera pe → students ka pehla vs final portrait → &quot;Batch jaldi
+      shuru&quot;
     </div>
   );
   return (

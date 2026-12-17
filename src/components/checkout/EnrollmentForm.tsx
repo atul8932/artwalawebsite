@@ -23,11 +23,7 @@ export function EnrollmentForm({
   const { register, formState } = form;
   const { errors, isSubmitting } = formState;
   const firstError =
-    errors.name?.message ??
-    errors.phone?.message ??
-    errors.email?.message ??
-    errors.termsAccepted?.message ??
-    errors.plan?.message;
+    errors.name?.message ?? errors.phone?.message ?? errors.termsAccepted?.message ?? errors.plan?.message;
   const msg = submitError || firstError || '';
   const desc = (k: keyof FormValues) =>
     errors[k] ? { 'aria-invalid': true as const, 'aria-describedby': 'err1' } : {};
@@ -74,19 +70,6 @@ export function EnrollmentForm({
             required
             {...desc('phone')}
             {...register('phone')}
-          />
-        </label>
-        <label htmlFor="f-email">
-          Email
-          <input
-            id="f-email"
-            type="email"
-            autoComplete="email"
-            placeholder="aap@gmail.com"
-            required
-            maxLength={120}
-            {...desc('email')}
-            {...register('email')}
           />
         </label>
         <label className="chk" htmlFor="f-terms">

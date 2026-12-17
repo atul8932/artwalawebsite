@@ -225,8 +225,10 @@ details[open] summary::after{transform:rotate(45deg)}
 
 /* mentors + mission */
 .mentors{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
+.mentor{align-items:center; text-align:center}
 .mentor{border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; background:#fff}
-.mentor .ph{aspect-ratio:4/3; min-height:0}
+.mentor .ph{width:200px; max-width:100%; aspect-ratio:4/5; min-height:0; font-size:13px}
+@media (max-width:640px){.mentor .ph{width:140px; font-size:11px}}
 .mentor h3{font-size:21px}
 .mentor .deg{font-family:var(--display); font-weight:600; font-size:13px; color:#a16207; letter-spacing:.04em}
 .mentor p{color:var(--muted); font-size:15px}
@@ -265,6 +267,9 @@ details[open] summary::after{transform:rotate(45deg)}
 .pprice b{font-family:var(--display); font-size:46px; font-weight:800; line-height:1}
 .pprice s{color:var(--muted); font-size:20px}
 .pprice small{color:var(--muted)}
+.pprice .joined b{font-family:inherit; font-size:inherit; font-weight:800}
+.pprice .joined{flex-basis:100%; color:#15803d; font-weight:600; font-size:15px}
+.seatsleft .tm{font-family:var(--display); font-weight:800; font-size:18px}
 .ladder{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; text-align:center; font-size:13px}
 .ladder div{border:1px solid var(--line); border-radius:10px; padding:8px 4px; display:flex; flex-direction:column; gap:2px; color:var(--muted)}
 .ladder b{font-family:var(--display); font-size:17px; color:var(--ink)}
@@ -285,11 +290,23 @@ details[open] summary::after{transform:rotate(45deg)}
 .final h2{font-size:clamp(28px,4.4vw,42px); font-weight:800; max-width:720px}
 .linkbtn{background:none; border:0; color:#e8dcf1; text-decoration:underline; font-size:16px; cursor:pointer; font-family:var(--body)}
 
-footer{background:#1a0029; color:#bfaecd; font-size:14px; padding-block:32px}
-footer .in{display:flex; flex-direction:column; gap:14px}
-footer .links{display:flex; flex-wrap:wrap; gap:8px 18px}
-footer a{color:#e8dcf1}
+footer{background:#1a0029; color:#bfaecd; font-size:14px; padding-block:40px 28px}
+footer a{color:#e8dcf1; text-decoration:none}
+footer a:hover{text-decoration:underline}
 footer .todo{color:#fdb800}
+footer .foot-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:32px 40px; align-items:start}
+footer .foot-brand p{margin-top:12px; max-width:34ch; line-height:1.6}
+footer h4{font-family:var(--display); color:#fff; font-size:15px; font-weight:700; letter-spacing:.04em; margin-bottom:12px}
+footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+footer li span.k{display:block; font-size:12px; color:#9a86ab; text-transform:uppercase; letter-spacing:.06em}
+footer .foot-legal{margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,.12); display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.6}
+footer .foot-legal .copy{color:#9a86ab}
+@media (max-width:760px){
+  footer{padding-block:32px 24px}
+  footer .foot-grid{grid-template-columns:1fr 1fr; gap:26px 20px}
+  footer .foot-brand{grid-column:1 / -1}
+}
+@media (max-width:420px){ footer .foot-grid{grid-template-columns:1fr} }
 
 .sticky{position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--purple); color:#fff; border-top:1px solid rgba(255,255,255,.12);
   padding:10px max(16px, env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}

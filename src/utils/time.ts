@@ -28,6 +28,11 @@ export function formatShortDateIST(date: Date | string): string {
   });
 }
 
+/** "Monday" etc. in IST — the real weekday of a batch start date (set in the admin panel). */
+export function weekdayIST(date: Date | string): string {
+  return new Date(date).toLocaleDateString('en-IN', { weekday: 'long', timeZone: IST_TIMEZONE });
+}
+
 export function formatDateTimeIST(date: Date | string): string {
   return new Date(date).toLocaleString('en-IN', {
     day: 'numeric',

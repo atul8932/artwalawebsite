@@ -69,7 +69,7 @@ export async function renderInvoicePdf(s: InvoiceSnapshot): Promise<Uint8Array> 
     s.seller.email,
     s.seller.phone,
   ].filter(Boolean) as string[];
-  const buyerLines = [s.buyer.name, s.buyer.email, '+91 ' + s.buyer.phone];
+  const buyerLines = [s.buyer.name, s.buyer.email, '+91 ' + s.buyer.phone].filter(Boolean) as string[];
   const rows = Math.max(sellerLines.length, buyerLines.length);
   for (let i = 0; i < rows; i++) {
     if (sellerLines[i]) text(sellerLines[i]!.slice(0, 48), 50, { color: muted });

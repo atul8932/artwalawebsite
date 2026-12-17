@@ -26,12 +26,15 @@ export const enrollmentFormSchema = z.object({
       }
       return n;
     }),
+  // Email is no longer asked at checkout (stored as '' for new leads). An old client may still send one.
   email: z
     .string()
     .trim()
     .toLowerCase()
     .max(120)
-    .pipe(z.email({ message: 'Sahi email daalo, jaise aap@gmail.com.' })),
+    .refine((v) => v === '' || z.email().safeParse(v).success, { message: 'Sahi email daalo.' })
+    .optional()
+    .default(''),
   marketingConsent: z.boolean().default(false),
   termsAccepted: z.literal(true, { message: 'Aage badhne ke liye Terms aur Refund Policy accept karo.' }),
 });

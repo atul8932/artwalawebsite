@@ -86,7 +86,7 @@ export function StatusChecker() {
           </div>
           <div>
             <span>Class 1</span>
-            <span>Monday, {status.enrollment.startDateText}</span>
+            <span>{status.enrollment.startDateText}</span>
           </div>
           {status.enrollment.invoiceUrl && (
             <div>

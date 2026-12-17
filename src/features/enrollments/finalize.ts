@@ -153,7 +153,10 @@ export async function finalizeCapturedPayment(
       }
 
       const studentRow = student
-        ? await tx.student.update({ where: { id: student.id }, data: { name: lead.name, email: lead.email } })
+        ? await tx.student.update({
+            where: { id: student.id },
+            data: { name: lead.name, ...(lead.email ? { email: lead.email } : {}) },
+          })
         : await tx.student.create({ data: { name: lead.name, phone: lead.phone, email: lead.email } });
 
       // 30 random bits per batch-year: a collision is ~1 in a billion; the UNIQUE constraint would abort

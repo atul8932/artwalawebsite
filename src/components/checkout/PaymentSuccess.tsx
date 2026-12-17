@@ -30,7 +30,7 @@ export function PaymentSuccess({
         </li>
         <li>{config.loginInstructions}</li>
         <li>
-          Class 1 Monday, <span>{enrollment.startDateText}</span> ko unlock hogi
+          Class 1 <span>{enrollment.startDateText}</span> ko unlock hogi
         </li>
       </ol>
       <div className="sum">
@@ -47,7 +47,9 @@ export function PaymentSuccess({
           </div>
         )}
       </div>
-      <p className="note-sm">Yahi steps aapke WhatsApp pe bhi bheje ja rahe hain. Receipt upar se download kar lo.</p>
+      <p className="note-sm">
+        Yahi steps aapke WhatsApp pe bhi bheje ja rahe hain. Receipt upar se download kar lo.
+      </p>
       <button type="button" className="btn btn-main btn-wide" data-close="" onClick={onDone}>
         Done
       </button>

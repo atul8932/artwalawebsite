@@ -16,7 +16,7 @@ import {
   type PublicTestimonial,
 } from './service';
 import { DEFAULT_SITE_CONTENT, type SiteContent } from './schema';
-import { mondayAfterClose, nextSundayCloseUtc, formatShortDateIST } from '@/utils/time';
+import { mondayAfterClose, nextSundayCloseUtc, formatShortDateIST, weekdayIST } from '@/utils/time';
 
 export interface LandingData {
   content: SiteContent;
@@ -43,6 +43,7 @@ function fallbackBatch(now = new Date()): PublicBatch {
     id: 'fallback',
     label: 'Next Batch',
     startDateText: formatShortDateIST(start),
+    startWeekday: weekdayIST(start),
     startsAt: start.toISOString(),
     enrollmentClosesAt: close.toISOString(),
     enrollmentOpen: false,

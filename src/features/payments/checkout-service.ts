@@ -67,7 +67,7 @@ export async function captureLead(input: LeadInput, meta: { ip: string; userAgen
           where: { id: existing.id },
           data: {
             name: input.name,
-            email: input.email,
+            ...(input.email ? { email: input.email } : {}),
             plan: input.plan,
             marketingConsent: input.marketingConsent,
             lastActivityAt: now,

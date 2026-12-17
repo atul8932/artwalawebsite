@@ -2,10 +2,11 @@ import 'server-only';
 import { db, type Tx } from '@/lib/database/prisma';
 import { cached, CacheKeys, invalidate } from '@/lib/cache';
 import { env } from '@/config/env';
+import { razorpayMode } from '@/lib/razorpay/client';
 import { computeAvailability, type Availability, type PlanCounts } from './availability';
 import { buildPriceLadder, selectPrice, type PricingRuleInput, type TierUsage } from './pricing';
 import type { PlanCode, PriceTier } from '@/types/domain';
-import { formatShortDateIST } from '@/utils/time';
+import { formatShortDateIST, weekdayIST } from '@/utils/time';
 
 export const COURSE_SLUG = 'zero-se-realistic-portrait';
 
@@ -55,7 +56,7 @@ export async function loadSeatUsage(
   const [enr, res, resTiers] = await Promise.all([
     client.enrollment.groupBy({
       by: ['plan', 'priceTier'],
-      where: { batchId, status: 'CONFIRMED' },
+      where: { batchId, status: 'CONFIRMED', order: { livemode: razorpayMode() === 'live' } },
       _count: { _all: true },
     }),
     client.seatReservation.groupBy({
@@ -128,6 +129,7 @@ export interface PublicBatch {
   id: string;
   label: string;
   startDateText: string;
+  startWeekday: string;
   startsAt: string;
   enrollmentClosesAt: string;
   enrollmentOpen: boolean;
@@ -183,6 +185,7 @@ async function loadPublicBatch(): Promise<PublicBatch | null> {
     id: b.id,
     label: batchLabel(b),
     startDateText: formatShortDateIST(b.startsAt),
+    startWeekday: weekdayIST(b.startsAt),
     startsAt: b.startsAt.toISOString(),
     enrollmentClosesAt: b.enrollmentClosesAt.toISOString(),
     enrollmentOpen: isEnrollmentOpen(b, now),

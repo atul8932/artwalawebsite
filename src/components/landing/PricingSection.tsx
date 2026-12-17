@@ -1,6 +1,5 @@
 import { JoinButton } from '@/components/shared/JoinButton';
-import { Countdown } from '@/components/shared/Countdown';
-import { SeatAvailability } from './SeatAvailability';
+import { JoinedCount, SeatsLeft } from './SeatCounters';
 import type { LandingData } from '@/features/content/landing-data';
 import type { PublicBatch } from '@/features/batches/service';
 import { formatINR, perClassINR } from '@/utils/money';
@@ -65,10 +64,10 @@ function Ladder({ batch }: { batch: PublicBatch }) {
 }
 
 export function PricingSection({ data }: { data: LandingData }) {
-  const { batch, availability, content } = data;
+  const { batch, availability } = data;
   const basic = batch.plans.BASIC;
   const pro = batch.plans.PRO;
-  const nowStep = batch.ladder.find((s) => s.state === 'now');
+  const snapshot = availability ? { filled: availability.filled, totalCapacity: batch.totalCapacity } : null;
   const basicSoldOut = availability ? !availability.basicAvailable : false;
   const proSoldOut = availability ? !availability.proAvailable : false;
   return (
@@ -79,26 +78,20 @@ export function PricingSection({ data }: { data: LandingData }) {
           <h2 className="rv">
             <span>{batch.label}</span> starts{' '}
             <span className="date-pill">
-              Monday, <span>{batch.startDateText}</span>
+              {batch.startWeekday}, <span>{batch.startDateText}</span>
             </span>
           </h2>
         </div>
         <div className="price-wrap">
           {basic && (
             <div className="pcard main rv">
-              <div className="ptimer">
-                <span>
-                  {nowStep && nowStep.tier !== 'REGULAR'
-                    ? `${TIER_NAME[nowStep.tier]} price ends in`
-                    : 'Enrollment closes in'}
-                </span>
-                <Countdown className="tm" target={nowStep?.endsAt ?? batch.enrollmentClosesAt} />
-              </div>
+              <SeatsLeft initial={snapshot} live={data.live} />
               <h3>Zero se Realistic Portrait · Basic</h3>
               <div className="pprice">
                 <b>{formatINR(basic.amountPaise)}</b>
                 {basic.compareAtPaise ? <s>{formatINR(basic.compareAtPaise)}</s> : null}
                 <small>= sirf {perClassINR(basic.amountPaise, batch.totalClasses)} per class</small>
+                <JoinedCount initial={snapshot} live={data.live} />
               </div>
               <Ladder batch={batch} />
               <ul className="incl">
@@ -109,14 +102,6 @@ export function PricingSection({ data }: { data: LandingData }) {
                 <li>Career clarity guidance</li>
                 <li>Certificate on completion</li>
               </ul>
-              {content.display.showSeatsFilled && (
-                <SeatAvailability
-                  label={batch.label}
-                  initialFilled={availability?.filled ?? null}
-                  capacity={batch.totalCapacity}
-                  live={data.live}
-                />
-              )}
               {basicSoldOut ? (
                 <button type="button" className="btn btn-main btn-wide" disabled>
                   Seats full · agla batch jaldi
