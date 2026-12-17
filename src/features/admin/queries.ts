@@ -258,7 +258,15 @@ export async function listLeads(q: ListQuery) {
 export async function listPayments(q: ListQuery) {
   const where: Prisma.OrderWhereInput = {
     ...liveOrders(),
-    razorpayOrderId: { not: null },
+    // Razorpay orders, plus payments recorded manually by an admin (cash / direct UPI / bank).
+    AND: [
+      {
+        OR: [
+          { razorpayOrderId: { not: null } },
+          { payments: { some: { method: { startsWith: 'MANUAL_' } } } },
+        ],
+      },
+    ],
     ...(q.status ? { status: q.status as never } : {}),
     ...(q.plan ? { plan: q.plan } : {}),
     ...(q.batchId ? { batchId: q.batchId } : {}),

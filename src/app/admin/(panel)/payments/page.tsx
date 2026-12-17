@@ -103,6 +103,7 @@ export default async function PaymentsPage({
                         )}
                       {captured &&
                         hasPermission(admin.role, 'refunds:create') &&
+                        !captured.razorpayPaymentId.startsWith('manual_') &&
                         captured.amountPaise - refunded > 0 && (
                           <RefundButton paymentId={captured.id} maxPaise={captured.amountPaise - refunded} />
                         )}

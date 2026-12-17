@@ -23,6 +23,7 @@ import { GET as dashboard } from '@/app/api/admin/dashboard/route';
 import { GET as students } from '@/app/api/admin/students/route';
 import { GET as leadsApi } from '@/app/api/admin/leads/route';
 import { POST as refunds } from '@/app/api/admin/refunds/route';
+import { POST as manualEnroll } from '@/app/api/admin/enrollments/manual/route';
 import { PATCH as contentPatch } from '@/app/api/admin/content/route';
 import { POST as batchesPost } from '@/app/api/admin/batches/route';
 import { POST as leads } from '@/app/api/leads/route';
@@ -269,7 +270,7 @@ describe('notifications', () => {
     await seedBatch();
     await paidEnrollment();
     const r = await processNotificationJobs();
-    expect(r.claimed).toBe(2);
+    expect(r.claimed).toBe(1);
     const jobs = await db().notificationJob.findMany();
     expect(jobs.every((j) => j.status === 'FAILED' && j.nextAttemptAt > new Date())).toBe(true);
     expect(await db().enrollment.findFirstOrThrow()).toMatchObject({ status: 'CONFIRMED' });
@@ -297,6 +298,91 @@ describe('notifications', () => {
       delete process.env.EMAIL_FROM;
       __resetEnvCache();
     }
+  });
+});
+
+describe('manual enrollment', () => {
+  const form = (batchId: string, over: Record<string, unknown> = {}) => ({
+    name: 'Offline Student',
+    phone: '98765 12345',
+    email: 'offline@example.com',
+    batchId,
+    plan: 'BASIC',
+    amountRupees: 1499,
+    method: 'UPI',
+    reference: 'UTR123456',
+    note: 'Paid by UPI to owner',
+    sendWhatsApp: false,
+    confirm: 'ENROLL',
+    ...over,
+  });
+
+  it('OWNER records an offline payment, enrolls the student with a receipt, and it is audited', async () => {
+    const batch = await seedBatch();
+    await makeAdmin('OWNER');
+    const r = await body(
+      await manualEnroll(req('/api/admin/enrollments/manual', { body: form(batch.id) }), ctx()),
+    );
+    expect(r.status).toBe(201);
+    const e = await db().enrollment.findFirstOrThrow({
+      include: { payment: true, invoice: true, student: true },
+    });
+    expect(e).toMatchObject({ status: 'CONFIRMED', amountPaise: 149_900 });
+    expect(e.student.phone).toBe('9876512345');
+    expect(e.payment).toMatchObject({ status: 'CAPTURED', method: 'MANUAL_UPI' });
+    expect(e.payment.razorpayPaymentId.startsWith('manual_')).toBe(true);
+    expect(e.invoice).not.toBeNull();
+    expect(await db().auditLog.count({ where: { action: 'ENROLLMENT_MANUAL_CREATED' } })).toBe(1);
+    expect(await db().notificationJob.count()).toBe(0); // sendWhatsApp=false
+  });
+
+  it('rejects non-owners, a missing ENROLL confirmation, duplicates and full batches', async () => {
+    const batch = await seedBatch({ total: 1, pro: 1 });
+    await makeAdmin('ADMIN');
+    expect(
+      (await manualEnroll(req('/api/admin/enrollments/manual', { body: form(batch.id) }), ctx())).status,
+    ).toBe(403);
+    jar.clear();
+    await makeAdmin('OWNER', 'owner2@artwala.test');
+    expect(
+      (
+        await manualEnroll(
+          req('/api/admin/enrollments/manual', { body: form(batch.id, { confirm: 'yes' }) }),
+          ctx(),
+        )
+      ).status,
+    ).toBe(422);
+    expect(
+      (await manualEnroll(req('/api/admin/enrollments/manual', { body: form(batch.id) }), ctx())).status,
+    ).toBe(201);
+    // same phone again → already enrolled (also capacity is now full)
+    expect(
+      (await manualEnroll(req('/api/admin/enrollments/manual', { body: form(batch.id) }), ctx())).status,
+    ).toBe(409);
+    expect(
+      (
+        await manualEnroll(
+          req('/api/admin/enrollments/manual', { body: form(batch.id, { phone: '9123456780' }) }),
+          ctx(),
+        )
+      ).status,
+    ).toBe(409);
+    expect(await db().enrollment.count()).toBe(1);
+  });
+
+  it('a manual payment cannot be refunded through Razorpay', async () => {
+    const batch = await seedBatch();
+    await makeAdmin('OWNER');
+    await manualEnroll(req('/api/admin/enrollments/manual', { body: form(batch.id) }), ctx());
+    const payment = await db().payment.findFirstOrThrow();
+    const r = await refunds(
+      req('/api/admin/refunds', {
+        body: { paymentId: payment.id, amountPaise: 149_900, reason: 'Customer request', confirm: 'REFUND' },
+      }),
+      ctx(),
+    );
+    expect(r.status).toBe(422);
+    expect(await db().refund.count()).toBe(0);
   });
 });
 

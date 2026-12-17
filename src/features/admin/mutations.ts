@@ -10,6 +10,7 @@ import { invalidateContentCaches } from '@/features/content/service';
 import { syncRefund } from '@/features/payments/webhook-service';
 import { processNotificationJobs } from '@/features/notifications/process';
 import { randomToken } from '@/lib/security/crypto';
+import { isManualPaymentId } from '@/features/admin/manual-enrollment';
 import type { AdminContext } from '@/lib/auth/session';
 
 const rupees = z.number().int().min(1).max(10_000_000); // whole rupees in forms → paise in DB
@@ -215,6 +216,10 @@ export async function createRefund(input: z.infer<typeof refundInputSchema>, adm
   if (!payment) throw Errors.notFound('Payment not found');
   if (!['CAPTURED', 'PARTIALLY_REFUNDED'].includes(payment.status))
     throw Errors.validation('Only captured payments can be refunded.');
+  if (isManualPaymentId(payment.razorpayPaymentId))
+    throw Errors.validation(
+      'This payment was recorded manually (cash/UPI/bank) — refund it outside Razorpay.',
+    );
   const already = payment.refunds.filter((r) => r.status !== 'FAILED').reduce((s, r) => s + r.amountPaise, 0);
   if (input.amountPaise > payment.amountPaise - already)
     throw Errors.validation('Refund amount exceeds the refundable balance.');

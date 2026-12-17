@@ -17,6 +17,7 @@ export const PERMISSIONS = {
   'payments:reconcile': 'ADMIN',
   'payments:resolve-review': 'OWNER',
   'refunds:create': 'OWNER',
+  'enrollments:manual': 'OWNER',
   'admins:manage': 'OWNER',
 } as const satisfies Record<string, AdminRole>;
 

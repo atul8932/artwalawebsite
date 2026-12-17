@@ -23,6 +23,13 @@ export default async function StudentsPage({
   return (
     <>
       <h1>Students</h1>
+      {hasPermission(admin.role, 'enrollments:manual') && (
+        <p>
+          <Link className="btn btn-main btn-sm" href="/admin/students/new">
+            ＋ Manual enrollment
+          </Link>
+        </p>
+      )}
       <Filters
         action="/admin/students"
         csvHref={csv}
@@ -87,7 +94,7 @@ export default async function StudentsPage({
                       <ActionButton
                         url={`/api/admin/enrollments/${e.id}/resend`}
                         label="Resend"
-                        confirmText="Resend confirmation email + WhatsApp?"
+                        confirmText="Resend the WhatsApp confirmation?"
                       />
                     )}
                     {e.provisioningStatus !== 'PROVISIONED' &&

@@ -354,7 +354,7 @@ describe('webhooks', () => {
     expect(await db().enrollment.count()).toBe(1);
     expect(await db().payment.count()).toBe(1);
     expect(await db().invoice.count()).toBe(1);
-    expect(await db().notificationJob.count()).toBe(2);
+    expect(await db().notificationJob.count()).toBe(1);
     const again = await body(await webhook(webhookEvent('payment.captured', p, 'evt_1')));
     expect(again.json.outcome).toBe('duplicate');
   });
