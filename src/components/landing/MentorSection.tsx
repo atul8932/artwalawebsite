@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import type { PublicMentor } from '@/features/content/service';
 import { ArtworkBox } from './Artwork';
 import { cdnImage } from '@/lib/media/image-url';
@@ -31,9 +30,10 @@ export function MentorSection({ mentors }: { mentors: PublicMentor[] }) {
           <span className="kicker">Your mentors</span>
           <h2 className="rv">Aapko kaun sikhayega</h2>
         </div>
-        <div className="mentors">
-          {list.map((m, i) => (
-            <div className="mentor rv" style={i ? ({ '--d': i } as CSSProperties) : undefined} key={m.slug}>
+        {/* One shared card: mentors side by side on laptops, stacked on phones. */}
+        <div className="mentors rv">
+          {list.map((m) => (
+            <div className="mentor" key={m.slug}>
               <ArtworkBox
                 src={m.photoUrl ? cdnImage(m.photoUrl, 480) : null}
                 alt={m.photoAlt ?? `${m.name} kaam karte hue`}
@@ -42,9 +42,11 @@ export function MentorSection({ mentors }: { mentors: PublicMentor[] }) {
                   <b>{m.name.split(' ')[0]} ki photo</b>Kaam karte hue
                 </div>
               </ArtworkBox>
-              <span className="deg">{m.degrees}</span>
-              <h3>{m.name}</h3>
-              <p>{m.bio}</p>
+              <div className="info">
+                <span className="deg">{m.degrees}</span>
+                <h3>{m.name}</h3>
+                <p>{m.bio}</p>
+              </div>
             </div>
           ))}
         </div>

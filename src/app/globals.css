@@ -224,11 +224,19 @@ details[open] summary::after{transform:rotate(45deg)}
 .vcard em{font-style:normal; color:#7c3aed; font-weight:600; font-size:14px}
 
 /* mentors + mission */
-.mentors{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
-.mentor{align-items:center; text-align:center}
-.mentor{border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; background:#fff}
-.mentor .ph{width:200px; max-width:100%; aspect-ratio:4/5; min-height:0; font-size:13px}
-@media (max-width:640px){.mentor .ph{width:140px; font-size:11px}}
+.mentors{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:16px; background:#fff}
+.mentor{display:flex; align-items:center; gap:18px; padding:20px}
+.mentor + .mentor{border-left:1px solid var(--line)}
+.mentor .ph{width:200px; flex:none; aspect-ratio:4/5; min-height:0; font-size:13px}
+.mentor .info{display:flex; flex-direction:column; gap:8px; min-width:0}
+@media (max-width:900px){
+  .mentors{grid-template-columns:1fr}
+  .mentor + .mentor{border-left:0; border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .mentor{flex-direction:column; text-align:center; gap:12px; padding:18px 14px}
+  .mentor .ph{width:140px; font-size:11px}
+}
 .mentor h3{font-size:21px}
 .mentor .deg{font-family:var(--display); font-weight:600; font-size:13px; color:#a16207; letter-spacing:.04em}
 .mentor p{color:var(--muted); font-size:15px}
