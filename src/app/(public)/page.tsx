@@ -98,7 +98,7 @@ export default async function HomePage() {
           proCapacity: batch.proCapacity,
           batchLabel: batch.label,
           startDateText: batch.startDateText,
-          invoiceLabel: gstInvoice ? 'GST invoice email pe aayega' : 'Payment receipt email pe aayega',
+          invoiceLabel: gstInvoice ? 'Payment ke baad GST invoice download karo' : 'Payment ke baad receipt download karo',
           appLinks: { android: content.apps.androidUrl, ios: content.apps.iosUrl, web: content.apps.webUrl },
           loginInstructions: content.apps.loginInstructions,
         }}

@@ -274,30 +274,23 @@ describe('notifications', () => {
     expect(jobs.every((j) => j.status === 'FAILED' && j.nextAttemptAt > new Date())).toBe(true);
     expect(await db().enrollment.findFirstOrThrow()).toMatchObject({ status: 'CONFIRMED' });
   });
-  it('marks a job SENT only after the provider accepts it, and never sends the same job twice', async () => {
+  it('never creates or sends an email job: confirmations go out on WhatsApp only', async () => {
     await seedBatch();
     await paidEnrollment();
     process.env.RESEND_API_KEY = 're_test';
     process.env.EMAIL_FROM = 'Artwala <hello@artwala.test>';
     __resetEnvCache();
-    const sent: string[] = [];
     const realFetch = globalThis.fetch;
+    const emailCalls: string[] = [];
     const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
       const url = String(input instanceof Request ? input.url : input);
-      if (url.startsWith('https://api.resend.com')) {
-        sent.push((init?.headers as Record<string, string>)['Idempotency-Key']!);
-        return new Response(JSON.stringify({ id: 'email_123' }), { status: 200 });
-      }
+      if (url.startsWith('https://api.resend.com')) emailCalls.push(url);
       return realFetch(input, init);
     });
     try {
-      const [a, b] = await Promise.all([processNotificationJobs(), processNotificationJobs()]);
-      expect(a.sent + b.sent).toBe(1); // email sent once; WhatsApp still unconfigured
-      expect(sent).toHaveLength(1);
-      expect(await db().notificationJob.findFirstOrThrow({ where: { channel: 'EMAIL' } })).toMatchObject({
-        status: 'SENT',
-        providerMessageId: 'email_123',
-      });
+      await processNotificationJobs();
+      expect(emailCalls).toHaveLength(0);
+      expect(await db().notificationJob.count({ where: { channel: 'EMAIL' } })).toBe(0);
     } finally {
       spy.mockRestore();
       delete process.env.RESEND_API_KEY;

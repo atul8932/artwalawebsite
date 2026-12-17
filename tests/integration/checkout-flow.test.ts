@@ -223,7 +223,7 @@ describe('payment verification', () => {
     const e = await db().enrollment.findFirstOrThrow({ include: { invoice: true, notifications: true } });
     expect(e.amountPaise).toBe(149_900);
     expect(e.invoice?.kind).toBe('RECEIPT');
-    expect(e.notifications.map((n) => n.channel).sort()).toEqual(['EMAIL', 'WHATSAPP']);
+    expect(e.notifications.map((n) => n.channel).sort()).toEqual(['WHATSAPP']);
     expect(await db().lead.findFirst()).toMatchObject({ status: 'CONVERTED' });
     // status endpoint (token in header) shows the same
     const s = await body(

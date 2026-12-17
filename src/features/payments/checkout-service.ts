@@ -209,6 +209,16 @@ export async function createPaymentOrder(
   checkoutToken: string,
   idempotencyKey: string,
 ): Promise<CheckoutOrderResponse> {
+  // Fail fast BEFORE any order/seat reservation is written: missing gateway keys used to throw after
+  // the order was created, leaving it stuck in CREATING (and every retry stuck on ORDER_IN_PROGRESS).
+  let keyId: string;
+  try {
+    keyId = razorpay.publicKeyId();
+  } catch (err) {
+    logger.error('razorpay is not configured', { error: err });
+    throw Errors.unavailable('Payments abhi setup ho rahe hain.');
+  }
+
   const session = await sessionByToken(checkoutToken);
   if (!session) throw ERR.sessionExpired();
 
@@ -300,7 +310,7 @@ export async function createPaymentOrder(
 
   const lead = session.lead;
   const base = {
-    keyId: razorpay.publicKeyId(),
+    keyId,
     currency: 'INR' as const,
     prefill: { name: lead.name, email: lead.email, contact: '+91' + lead.phone },
   };

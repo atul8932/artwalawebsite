@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DocPage, PlainText, V } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
+import { whatsappHref } from '@/utils/phone';
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -57,9 +58,21 @@ export default async function RefundPolicyPage() {
           <p>
             Apna Enrollment ID / Razorpay Payment ID ke saath{' '}
             <V value={b.supportEmail} label="support email" /> pe email karo
-            {b.whatsappSupport ? <> ya WhatsApp karo {b.whatsappSupport}</> : null}. Hum 2 working days mein
-            reply karenge. Approved refunds original payment method mein 5–7 working days mein process hote
-            hain (Razorpay ke through).
+            {whatsappHref(b.whatsappSupport ?? b.phone) ? (
+              <>
+                {' '}
+                ya WhatsApp karo{' '}
+                <a
+                  href={whatsappHref(b.whatsappSupport ?? b.phone)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {b.whatsappSupport ?? b.phone}
+                </a>
+              </>
+            ) : null}
+            . Hum 2 working days mein reply karenge. Approved refunds original payment method mein 5–7 working
+            days mein process hote hain (Razorpay ke through).
           </p>
           <h2>5. Aapke legal rights</h2>
           <p>

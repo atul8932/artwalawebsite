@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DocPage, PlainText, V } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
+import { telHref } from '@/utils/phone';
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -78,7 +79,13 @@ export default async function TermsPage() {
           <h2>9. Contact</h2>
           <p>
             {b.supportEmail}
-            {b.phone ? ` · ${b.phone}` : ''} · <V value={b.registeredAddress} label="registered address" />
+            {b.phone && telHref(b.phone) ? (
+              <>
+                {' · '}
+                <a href={telHref(b.phone)!}>{b.phone}</a>
+              </>
+            ) : null}{' '}
+            · <V value={b.registeredAddress} label="registered address" />
           </p>
         </>
       )}

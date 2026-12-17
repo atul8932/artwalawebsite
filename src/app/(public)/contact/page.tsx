@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DocPage, V } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
+import { telHref, whatsappHref } from '@/utils/phone';
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -22,9 +23,23 @@ export default async function ContactPage() {
       <p>
         <a href={`mailto:${b.supportEmail}`}>{b.supportEmail}</a>
       </p>
-      <h2>Phone / WhatsApp</h2>
+      <h2>Phone</h2>
       <p>
-        <V value={b.whatsappSupport ?? b.phone} label="support phone" />
+        {telHref(b.phone) ? <a href={telHref(b.phone)!}>{b.phone}</a> : <V value={b.phone} label="phone" />}
+      </p>
+      <h2>WhatsApp</h2>
+      <p>
+        {whatsappHref(b.whatsappSupport ?? b.phone) ? (
+          <a
+            href={whatsappHref(b.whatsappSupport ?? b.phone, 'Hi Artwala Academy, mujhe ek sawaal hai.')!}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {b.whatsappSupport ?? b.phone} — WhatsApp pe message karo
+          </a>
+        ) : (
+          <V value={null} label="WhatsApp number" />
+        )}
       </p>
       <h2>Registered business</h2>
       <p>

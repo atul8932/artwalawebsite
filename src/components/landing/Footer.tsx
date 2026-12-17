@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from './Logo';
 import type { SiteContent } from '@/features/content/schema';
+import { telHref, whatsappHref } from '@/utils/phone';
 
 /**
  * Business details come from /admin/content. Missing items are flagged in amber outside production
@@ -16,10 +17,10 @@ export function Footer({
   logoHref?: string;
 }) {
   const b = content.business;
+  const waNumber = b.whatsappSupport ?? b.phone;
   const known = [
     b.gstin && content.tax.gstRegistered ? `GSTIN: ${b.gstin}` : null,
     b.registeredAddress ? `Registered address: ${b.registeredAddress}` : null,
-    b.phone ? `Phone: ${b.phone}` : null,
   ].filter(Boolean);
   const missing = [
     !b.gstin ? 'GSTIN: [add]' : null,
@@ -34,7 +35,20 @@ export function Footer({
           {b.brandName} · Co-founded by {b.founders}
         </p>
         <p>
-          Email: <span style={{ userSelect: 'all' }}>{b.supportEmail}</span>
+          Email: <a href={`mailto:${b.supportEmail}`}>{b.supportEmail}</a>
+          {b.phone && telHref(b.phone) ? (
+            <>
+              {' · '}Phone: <a href={telHref(b.phone)!}>{b.phone}</a>
+            </>
+          ) : null}
+          {waNumber && whatsappHref(waNumber) ? (
+            <>
+              {' · '}WhatsApp:{' '}
+              <a href={whatsappHref(waNumber)!} target="_blank" rel="noopener noreferrer">
+                {waNumber}
+              </a>
+            </>
+          ) : null}
           {known.length ? ' · ' + known.join(' · ') : ''}
           {showPlaceholders && missing.length ? (
             <>

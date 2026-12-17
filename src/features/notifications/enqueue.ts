@@ -59,10 +59,9 @@ export async function enqueueEnrollmentNotifications(
     supportEmail: d.content.business.supportEmail,
     supportPhone: d.content.business.whatsappSupport ?? d.content.business.phone,
   };
-  const jobs = [
-    { channel: 'EMAIL' as const, recipient: d.email, template: 'enrollment_confirmation' },
-    { channel: 'WHATSAPP' as const, recipient: d.phone, template: 'enrollment_confirmation' },
-  ];
+  // Email sending is intentionally disabled: students get the WhatsApp message and can download the
+  // receipt from the success page. (No EMAIL job is created.)
+  const jobs = [{ channel: 'WHATSAPP' as const, recipient: d.phone, template: 'enrollment_confirmation' }];
   const ids: string[] = [];
   for (const j of jobs) {
     const job = await tx.notificationJob.upsert({

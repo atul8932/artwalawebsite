@@ -77,7 +77,7 @@ export function EnrollmentForm({
           />
         </label>
         <label htmlFor="f-email">
-          Email (invoice ke liye)
+          Email
           <input
             id="f-email"
             type="email"

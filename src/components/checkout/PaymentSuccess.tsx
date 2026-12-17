@@ -47,7 +47,7 @@ export function PaymentSuccess({
           </div>
         )}
       </div>
-      <p className="note-sm">Yahi steps aapke WhatsApp aur email pe bhi bheje ja rahe hain.</p>
+      <p className="note-sm">Yahi steps aapke WhatsApp pe bhi bheje ja rahe hain. Receipt upar se download kar lo.</p>
       <button type="button" className="btn btn-main btn-wide" data-close="" onClick={onDone}>
         Done
       </button>
