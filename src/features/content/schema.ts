@@ -60,6 +60,9 @@ export const siteContentSchema = z.object({
       instagramMeghaHandle: z.string().trim().max(60).default('@megha_sharma0.1'),
       facebookUrl: url.default('https://www.facebook.com/artwalaacademy'),
       googleUrl: url.default('https://www.google.com/search?q=Artwala+Academy'),
+      /** Videos behind the "views" proof line (YouTube or Instagram reel link). */
+      noseReelLink: url.default('https://www.instagram.com/reel/C8uA7pFSAfs/'),
+      sketchClassLink: url.default('https://youtu.be/8WGSNa7xx_4'),
     })
     .prefault({}),
   /** Public numbers. Keep every number true — the admin form reminds editors of this. */
