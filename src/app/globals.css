@@ -242,11 +242,14 @@ details[open] summary::after{transform:rotate(45deg)}
   .mentor + .mentor{border-left:0; border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
-  .mentor{gap:12px; padding:14px}
-  .mentor .ph{width:120px; font-size:10px}
-  .mentor h3{font-size:18px}
-  .mentor .deg{font-size:11px}
-  .mentor p{font-size:14px; line-height:1.45}
+  .mentors{grid-template-columns:1fr 1fr}
+  .mentor + .mentor{border-top:0; border-left:1px solid var(--line)}
+  .mentor{flex-direction:column; text-align:center; gap:10px; padding:14px 8px}
+  .mentor .ph{width:min(130px,100%); font-size:10px}
+  .mentor .info{gap:4px; align-items:center}
+  .mentor h3{font-size:16px; line-height:1.25}
+  .mentor .deg{font-size:10px; letter-spacing:.02em}
+  .mentor p{font-size:12.5px; line-height:1.45}
 }
 .mentor h3{font-size:21px}
 .mentor .deg{font-family:var(--display); font-weight:600; font-size:13px; color:#a16207; letter-spacing:.04em}
