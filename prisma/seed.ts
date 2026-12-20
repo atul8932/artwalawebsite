@@ -64,7 +64,7 @@ async function main() {
         enrollmentOpensAt: new Date(),
         enrollmentClosesAt: close,
         startsAt: new Date(close.getTime() + 60_000),
-        totalCapacity: 200,
+        totalCapacity: 100,
         proCapacity: 25,
         accessDays: 90,
       },

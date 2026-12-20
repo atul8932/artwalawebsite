@@ -102,7 +102,7 @@ export const siteContentSchema = z.object({
     .prefault({}),
   display: z
     .object({
-      /** Show "x/200 seats filled" with the real confirmed count. */
+      /** Show "x/100 seats filled" with the real confirmed count. */
       showSeatsFilled: z.boolean().default(true),
     })
     .prefault({}),
@@ -122,7 +122,7 @@ export const siteContentSchema = z.object({
     .default([
       {
         q: 'Kya classes live hain?',
-        a: 'Classes recorded hain, apne time pe dekho. Doubts ke liye hafte mein 2 baar LIVE sessions, aur miss hua to recording milegi.',
+        a: 'Classes recorded hain, apne time pe dekho. Doubts ke liye hafte mein 3 baar LIVE sessions, aur miss hua to recording milegi.',
       },
       {
         q: 'YouTube se kyun nahi seekh lein?',

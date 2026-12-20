@@ -34,7 +34,7 @@ export function HybridLearningSection() {
               &quot;Sirf video dekhne hain to YouTube se seekh lete. Doubts kahan poochenge?&quot;
             </p>
             <div className="ans">
-              <b className="t">✅ Isiliye LIVE Q&amp;A classes, hafte mein 2 baar</b>
+              <b className="t">✅ Isiliye LIVE Q&amp;A classes, hafte mein 3 baar</b>
               <ul>
                 <li>Apne doubts live poochho, apna kaam camera pe dikhao aur apna work check karao</li>
                 <li>

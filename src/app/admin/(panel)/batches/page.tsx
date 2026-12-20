@@ -31,7 +31,7 @@ export default async function BatchesPage() {
     enrollmentClosesAt: close.toISOString(),
     startsAt: mondayAfterClose(close).toISOString(),
     endsAt: null,
-    totalCapacity: last?.totalCapacity ?? 200,
+    totalCapacity: last?.totalCapacity ?? 100,
     proCapacity: last?.proCapacity ?? 25,
     proCountsTowardTotal: true,
     priorBasicSold: 0,

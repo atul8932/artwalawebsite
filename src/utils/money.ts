@@ -17,7 +17,7 @@ export function formatINR(paise: number): string {
   );
 }
 
-/** "₹33" per class, rounded down like the original copy (1499 / 45 = 33.3 → ₹33). */
+/** "₹19" per class, rounded down like the original copy (1499 / 75 = 19.98 → ₹19). */
 export function perClassINR(paise: number, classes: number): string {
   if (classes <= 0) return formatINR(paise);
   return formatINR(Math.floor(paise / classes / 100) * 100);

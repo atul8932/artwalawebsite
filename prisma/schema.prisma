@@ -171,7 +171,7 @@ model Batch {
   enrollmentClosesAt   DateTime         @db.Timestamptz(3)
   startsAt             DateTime         @db.Timestamptz(3)
   endsAt               DateTime?        @db.Timestamptz(3)
-  totalCapacity        Int              @default(200)
+  totalCapacity        Int              @default(100)
   proCapacity          Int              @default(25)
   proCountsTowardTotal Boolean          @default(true)
   // Students enrolled before the website existed (offline). Counted as sold seats, never invented.

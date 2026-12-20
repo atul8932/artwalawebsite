@@ -54,7 +54,7 @@ export function PricingSection({ data }: { data: LandingData }) {
               </div>
               <ul className="incl">
                 <li>{batch.totalClasses} recorded + live classes</li>
-                <li>LIVE doubt sessions, hafte mein 2 baar</li>
+                <li>LIVE doubt sessions, hafte mein 3 baar</li>
                 <li>Homework upload + instant AI feedback</li>
                 <li>{accessText(batch.accessDays)} course access</li>
                 <li>Career clarity guidance</li>

@@ -47,7 +47,7 @@ function fallbackBatch(now = new Date()): PublicBatch {
     startsAt: start.toISOString(),
     enrollmentClosesAt: close.toISOString(),
     enrollmentOpen: false,
-    totalCapacity: 200,
+    totalCapacity: 100,
     proCapacity: 25,
     accessDays: 90,
     totalClasses: 75,

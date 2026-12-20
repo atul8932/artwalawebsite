@@ -34,7 +34,7 @@ export default async function TermsPage() {
           <ul>
             <li>
               Recorded classes app mein schedule ke hisaab se unlock hoti hain (Mon–Fri) aur LIVE doubt
-              sessions hafte mein 2 baar hote hain; recording milti hai.
+              sessions hafte mein 3 baar hote hain; recording milti hai.
             </li>
             <li>
               Access ki duration enrollment ke waqt page pe batayi jaati hai (abhi: 3 months, batch start se).
