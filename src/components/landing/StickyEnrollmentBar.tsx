@@ -7,12 +7,10 @@ import { Countdown } from '@/components/shared/Countdown';
 export function StickyEnrollmentBar({
   priceText,
   compareText,
-  label,
   closesAt,
 }: {
   priceText: string;
   compareText: string | null;
-  label: string;
   closesAt: string;
 }) {
   const [away, setAway] = useState(true);
@@ -38,7 +36,7 @@ export function StickyEnrollmentBar({
             ) : null}
           </b>
           <small>
-            <span>{label}</span> · closes in <Countdown target={closesAt} />
+            Enrollment closes in <Countdown target={closesAt} />
           </small>
         </div>
         <JoinButton className="btn btn-main" location="sticky_bar">

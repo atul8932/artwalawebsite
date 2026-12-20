@@ -88,7 +88,6 @@ export default async function HomePage() {
       <StickyEnrollmentBar
         priceText={basic ? formatINR(basic.amountPaise) : ''}
         compareText={basic?.compareAtPaise ? formatINR(basic.compareAtPaise) : null}
-        label={batch.label}
         closesAt={batch.enrollmentClosesAt}
       />
       <CheckoutRoot

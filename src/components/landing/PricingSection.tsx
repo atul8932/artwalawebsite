@@ -100,9 +100,7 @@ export function PricingSection({ data }: { data: LandingData }) {
               </div>
               <ul className="incl">
                 <li>Basic ka sab kuch</li>
-                <li>
-                  Extra Pro-only LIVE classes
-                </li>
+                <li>Extra Pro-only LIVE classes</li>
                 <li>
                   <b>Har artwork ka personal review</b>
                 </li>
