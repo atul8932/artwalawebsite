@@ -5,12 +5,17 @@ import { CountUp } from '@/components/shared/CountUp';
 import { Icon } from './IconSprite';
 import type { LandingData } from '@/features/content/landing-data';
 import { formatINR } from '@/utils/money';
+import { whatsappHref } from '@/utils/phone';
 
 const d = (n: number) => ({ '--d': n }) as CSSProperties;
 
 export function HeroSection({ data }: { data: LandingData }) {
   const { batch, content } = data;
   const basic = batch.plans.BASIC;
+  const waQuery = whatsappHref(
+    content.business.whatsappSupport ?? content.business.phone,
+    'Hi, mujhe Artwala Academy ke portrait course ke baare mein jaankari chahiye.',
+  );
   const heroFallback = (
     <div>
       <div className="play">▶</div>
@@ -90,6 +95,12 @@ export function HeroSection({ data }: { data: LandingData }) {
               <span>Students Taught</span>
             </div>
           </div>
+          {waQuery && (
+            <a className="wa-help rv" style={d(4)} href={waQuery} target="_blank" rel="noopener noreferrer">
+              <span>Koi sawal hai? Humse WhatsApp pe baat karo</span>
+              <b>💬 WhatsApp pe poocho →</b>
+            </a>
+          )}
         </div>
       </div>
     </section>
