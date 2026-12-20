@@ -24,7 +24,7 @@ export function maskEmail(email: string): string {
 }
 
 /** Digits for a dialable/WhatsApp number: Indian mobiles get +91; other numbers keep their own country code. */
-function dialDigits(raw: string | null | undefined): string | null {
+export function dialDigits(raw: string | null | undefined): string | null {
   if (!raw) return null;
   const mobile = normalizeIndianMobile(raw);
   if (mobile) return '91' + mobile;

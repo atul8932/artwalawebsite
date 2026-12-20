@@ -5,15 +5,21 @@ import { CountUp } from '@/components/shared/CountUp';
 import { Icon } from './IconSprite';
 import type { LandingData } from '@/features/content/landing-data';
 import { formatINR } from '@/utils/money';
-import { whatsappHref } from '@/utils/phone';
+import { dialDigits, whatsappHref } from '@/utils/phone';
 
 const d = (n: number) => ({ '--d': n }) as CSSProperties;
 
 export function HeroSection({ data }: { data: LandingData }) {
   const { batch, content } = data;
   const basic = batch.plans.BASIC;
+  const waNumber = content.business.whatsappSupport ?? content.business.phone;
+  const waDigits = dialDigits(waNumber);
+  const waLabel =
+    waDigits?.length === 12 && waDigits.startsWith('91')
+      ? `+91 ${waDigits.slice(2, 7)} ${waDigits.slice(7)}`
+      : (waNumber ?? '');
   const waQuery = whatsappHref(
-    content.business.whatsappSupport ?? content.business.phone,
+    waNumber,
     'Hi, mujhe Artwala Academy ke portrait course ke baare mein jaankari chahiye.',
   );
   const heroFallback = (
@@ -96,9 +102,34 @@ export function HeroSection({ data }: { data: LandingData }) {
             </div>
           </div>
           {waQuery && (
-            <a className="wa-help rv" style={d(4)} href={waQuery} target="_blank" rel="noopener noreferrer">
-              <span>Koi sawal hai? Humse WhatsApp pe baat karo</span>
-              <b>💬 WhatsApp pe poocho →</b>
+            <a
+              className="wa-banner rv"
+              style={d(4)}
+              href={waQuery}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Contact us on WhatsApp ${waLabel}`}
+            >
+              <span className="wa-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="38" height="38">
+                  <path
+                    d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    fill="#fff"
+                    transform="translate(5.6 5.5) scale(.55)"
+                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                  />
+                </svg>
+              </span>
+              <span className="wa-text">
+                <span className="wa-line">Contact us on WhatsApp</span>
+                <b className="wa-num">{waLabel}</b>
+              </span>
             </a>
           )}
         </div>
