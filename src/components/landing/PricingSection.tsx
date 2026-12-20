@@ -101,10 +101,13 @@ export function PricingSection({ data }: { data: LandingData }) {
               <ul className="incl">
                 <li>Basic ka sab kuch</li>
                 <li>
-                  Extra <b>Pro-only LIVE classes</b>
+                  Extra Pro-only LIVE classes
                 </li>
                 <li>
                   <b>Har artwork ka personal review</b>
+                </li>
+                <li>
+                  <b>Doubts pe pehli priority</b>
                 </li>
                 <li>
                   <b>Personal Whatsapp Support</b>
