@@ -148,7 +148,7 @@ export async function getCheckoutStatus(
         amountPaise: e.amountPaise,
         startDateText: formatShortDateIST(e.batch.startsAt),
         invoiceUrl: e.invoice ? invoiceDownloadUrl(e.invoice.number) : null,
-        whatsappGroupUrl: whatsappGroupLink(),
+        whatsappGroupUrl: whatsappGroupLink(e.plan),
       },
       transactionId: e.enrollmentCode,
     };

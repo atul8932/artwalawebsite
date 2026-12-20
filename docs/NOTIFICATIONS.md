@@ -33,13 +33,19 @@ never cancels a valid enrollment. Status `SENT` means the provider **accepted** 
 4. Marketing messages: only to leads with **marketing consent = yes** (filter in *Admin → Leads*), and
    only with approved marketing templates.
 
-## Students' WhatsApp group
+## Students' WhatsApp groups
 
-Set `WHATSAPP_GROUP_URL` (e.g. `https://chat.whatsapp.com/…`) and the "WhatsApp group join karo" button
-appears on the payment-success screen and the `/enroll/status` page — only after a confirmed payment.
-The link is never in the public page; it is returned by the private status API. Anything that is not an
-https WhatsApp link is ignored. Leave it empty to hide the button. It is read at runtime: change it on
-Render and restart, no rebuild needed.
+One group per plan. Set these environment variables (invite links like `https://chat.whatsapp.com/…`):
+
+* `WHATSAPP_GROUP_URL_BASIC` — the ₹1,499 (Basic) group
+* `WHATSAPP_GROUP_URL_PRO` — the ₹3,999 (Pro) group
+* `WHATSAPP_GROUP_URL` — optional fallback for a plan that has no link of its own
+
+After a confirmed payment, the "WhatsApp group join karo" button appears on the payment-success screen
+and the `/enroll/status` page, with the link for **the plan that student bought**. The links are never in
+the public page; the private status API returns one only for a confirmed payment. Anything that is not an
+https WhatsApp link is ignored, and with nothing set the button is hidden. Read at runtime: change them on
+Render and restart, no rebuild needed. Keep the links private: anyone who has one can join.
 
 ## Receipts / GST invoices
 

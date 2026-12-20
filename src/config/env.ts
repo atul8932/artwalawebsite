@@ -43,8 +43,10 @@ const schema = z.object({
   WHATSAPP_APP_SECRET: optional,
   WHATSAPP_VERIFY_TOKEN: optional,
   WHATSAPP_GRAPH_VERSION: z.string().default('v21.0'),
-  /** Students' WhatsApp group invite link, shown only after a confirmed payment. */
+  /** Students' WhatsApp group invite links (per plan + optional fallback), shown only after a confirmed payment. */
   WHATSAPP_GROUP_URL: optional,
+  WHATSAPP_GROUP_URL_BASIC: optional,
+  WHATSAPP_GROUP_URL_PRO: optional,
 
   CLOUDINARY_CLOUD_NAME: optional,
   CLOUDINARY_API_KEY: optional,
