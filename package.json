@@ -24,6 +24,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts",
+    "admin:mfa": "tsx scripts/admin-mfa.ts",
     "analyze": "next experimental-analyze",
     "test:visual:baseline": "BASELINE=1 playwright test --project=visual --update-snapshots",
     "check:readiness": "tsx scripts/check-production-readiness.ts",

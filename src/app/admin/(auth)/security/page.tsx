@@ -9,7 +9,7 @@ export const metadata = { title: 'Security' };
 export default async function SecurityPage() {
   const ctx = await getAdminContext();
   if (!ctx) redirect('/admin/login');
-  if (ctx.mfaEnabled && !ctx.mfaVerified) redirect('/admin/login');
+  if (ctx.needsMfa && ctx.mfaEnabled) redirect('/admin/login');
   return (
     <main className="auth-box" style={{ maxWidth: 520 }}>
       <h1 style={{ fontSize: 24 }}>2-step verification (MFA)</h1>

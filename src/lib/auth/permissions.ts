@@ -19,6 +19,7 @@ export const PERMISSIONS = {
   'refunds:create': 'OWNER',
   'enrollments:manual': 'OWNER',
   'admins:manage': 'OWNER',
+  'security:manage': 'OWNER',
 } as const satisfies Record<string, AdminRole>;
 
 export type Permission = keyof typeof PERMISSIONS;

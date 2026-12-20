@@ -7,6 +7,7 @@ import { createAdminSession } from '@/lib/auth/session';
 import { hashIp } from '@/lib/security/crypto';
 import { mfaRequired } from '@/config/env';
 import { isPrivileged } from '@/lib/auth/permissions';
+import { mfaSwitchedOff } from '@/lib/auth/mfa-policy';
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(120),
@@ -63,11 +64,13 @@ export const POST = route(
         ipHash: hashIp(ip),
       },
     });
-    const next = user.mfaEnabled
-      ? 'mfa'
-      : mfaRequired() && isPrivileged(user.role)
-        ? 'mfa-setup'
-        : 'dashboard';
+    const next = (await mfaSwitchedOff())
+      ? 'dashboard'
+      : user.mfaEnabled
+        ? 'mfa'
+        : mfaRequired() && isPrivileged(user.role)
+          ? 'mfa-setup'
+          : 'dashboard';
     return ok({ next });
   },
   { sameOrigin: true, rateLimit: RATE_LIMITS.adminLogin },

@@ -13,6 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     { href: '/admin/batches', label: 'Batches', perm: 'batches:view' as const },
     { href: '/admin/content', label: 'Content', perm: 'content:manage' as const },
     { href: '/admin/media', label: 'Photos & videos', perm: 'content:manage' as const },
+    { href: '/admin/settings', label: 'Settings', perm: 'security:manage' as const },
   ].filter((l) => hasPermission(admin.role, l.perm));
   return (
     <div className="admin-shell">

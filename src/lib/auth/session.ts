@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/database/prisma';
 import { env, isProduction, mfaRequired } from '@/config/env';
+import { mfaSwitchedOff } from './mfa-policy';
 import { randomToken, sha256Hex, hashIp } from '@/lib/security/crypto';
 import { Errors } from '@/lib/http';
 import { hasPermission, isPrivileged, type Permission } from './permissions';
@@ -74,7 +75,9 @@ export async function getAdminContext(): Promise<AdminContext | null> {
     await db().adminSession.update({ where: { id: session.id }, data: { lastSeenAt: new Date() } });
   }
   const u = session.adminUser;
-  const needsMfa = (u.mfaEnabled || (mfaRequired() && isPrivileged(u.role))) && !session.mfaVerified;
+  const mfaOff = await mfaSwitchedOff(); // owner-controlled switch (Admin → Settings)
+  const needsMfa =
+    !mfaOff && (u.mfaEnabled || (mfaRequired() && isPrivileged(u.role))) && !session.mfaVerified;
   return {
     sessionId: session.id,
     adminId: u.id,

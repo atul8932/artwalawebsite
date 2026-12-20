@@ -1,5 +1,5 @@
 /** Admin auth/authorization, refunds, notifications and content caching — real PostgreSQL, mocked Razorpay/Resend. */
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // next/headers needs a live Next.js request; give the session code a simple cookie jar instead.
 const jar = new Map<string, string>();
@@ -24,6 +24,8 @@ import { GET as students } from '@/app/api/admin/students/route';
 import { GET as leadsApi } from '@/app/api/admin/leads/route';
 import { POST as refunds } from '@/app/api/admin/refunds/route';
 import { POST as manualEnroll } from '@/app/api/admin/enrollments/manual/route';
+import { POST as securitySettings } from '@/app/api/admin/security-settings/route';
+import { setMfaEnforced } from '@/lib/auth/mfa-policy';
 import { PATCH as contentPatch } from '@/app/api/admin/content/route';
 import { POST as batchesPost } from '@/app/api/admin/batches/route';
 import { POST as leads } from '@/app/api/leads/route';
@@ -167,6 +169,72 @@ describe('admin authentication', () => {
       process.env.ADMIN_REQUIRE_MFA = 'false';
       __resetEnvCache();
     }
+  });
+});
+
+describe('authenticator (MFA) switch', () => {
+  async function enrolledOwner() {
+    process.env.ADMIN_REQUIRE_MFA = 'true';
+    __resetEnvCache();
+    await db().adminUser.create({
+      data: {
+        email: 'owner@artwala.test',
+        name: 'Owner',
+        role: 'OWNER',
+        passwordHash: await hashPassword('correct horse battery'),
+        mfaEnabled: true,
+        mfaSecret: 'not-a-real-secret',
+      },
+    });
+    return login(
+      req('/api/admin/auth/login', {
+        body: { email: 'owner@artwala.test', password: 'correct horse battery' },
+      }),
+      ctx(),
+    );
+  }
+  afterEach(() => {
+    process.env.ADMIN_REQUIRE_MFA = 'false';
+    __resetEnvCache();
+  });
+
+  it('asks for the authenticator code by default, and skips it once the owner switches it off', async () => {
+    const r = await body(await enrolledOwner());
+    expect(r.json.data.next).toBe('mfa');
+    expect((await dashboard(req('/api/admin/dashboard'), ctx())).status).toBe(403);
+
+    await setMfaEnforced(false, (await db().adminUser.findFirstOrThrow()).id);
+    expect((await dashboard(req('/api/admin/dashboard'), ctx())).status).toBe(200);
+    const again = await body(
+      await login(
+        req('/api/admin/auth/login', {
+          body: { email: 'owner@artwala.test', password: 'correct horse battery' },
+        }),
+        ctx(),
+      ),
+    );
+    expect(again.json.data.next).toBe('dashboard');
+    expect(await db().auditLog.count({ where: { action: 'ADMIN_MFA_SWITCHED_OFF' } })).toBe(1);
+
+    await setMfaEnforced(true, (await db().adminUser.findFirstOrThrow()).id);
+    expect((await dashboard(req('/api/admin/dashboard'), ctx())).status).toBe(403);
+  });
+
+  it('only an OWNER can change it, and the change is audited', async () => {
+    await makeAdmin('ADMIN');
+    const denied = await securitySettings(
+      req('/api/admin/security-settings', { body: { mfaEnforced: false } }),
+      ctx(),
+    );
+    expect(denied.status).toBe(403);
+    jar.clear();
+    await makeAdmin('OWNER');
+    const ok = await securitySettings(
+      req('/api/admin/security-settings', { body: { mfaEnforced: false } }),
+      ctx(),
+    );
+    expect(ok.status).toBe(200);
+    expect(await db().auditLog.count({ where: { action: 'ADMIN_MFA_SWITCHED_OFF' } })).toBe(1);
   });
 });
 

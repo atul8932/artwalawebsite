@@ -81,3 +81,19 @@ mark it.
 
 CSV exports (ADMIN+) are logged in the audit log and guard against spreadsheet formula injection.
 Treat exported files as confidential personal data; delete them when done.
+
+## Authenticator-app step (MFA) on/off
+
+*Admin → Settings → Login security* (OWNER only) turns the authenticator code step at login ON or OFF. OFF skips
+the code (email + password are still required); enrolled authenticators are kept, so turning it back ON needs no
+new setup. Every change is written to the audit log.
+
+If you are locked out and cannot reach the panel, run from a computer that has `DATABASE_URL` in `.env`:
+
+```bash
+npm run admin:mfa -- off     # then log in with email + password, fix things, and turn it back on in Settings
+npm run admin:mfa -- on
+```
+
+If the code is rejected because the authenticator was set up under a different `AUTH_SECRET`, reset that
+user's authenticator with `npm run admin:create -- --email … --reset-mfa` and enrol again under Security.
