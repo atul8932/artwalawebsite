@@ -40,6 +40,7 @@ export interface StatusInfo {
     amountPaise: number;
     startDateText: string;
     invoiceUrl: string | null;
+    whatsappGroupUrl?: string | null;
   };
   transactionId?: string;
 }

@@ -47,6 +47,16 @@ export function PaymentSuccess({
           </div>
         )}
       </div>
+      {enrollment.whatsappGroupUrl && (
+        <a
+          className="btn btn-wa btn-wide"
+          href={enrollment.whatsappGroupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp group join karo
+        </a>
+      )}
       <p className="note-sm">
         Yahi steps aapke WhatsApp pe bhi bheje ja rahe hain. Receipt upar se download kar lo.
       </p>

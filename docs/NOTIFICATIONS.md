@@ -33,6 +33,14 @@ never cancels a valid enrollment. Status `SENT` means the provider **accepted** 
 4. Marketing messages: only to leads with **marketing consent = yes** (filter in *Admin → Leads*), and
    only with approved marketing templates.
 
+## Students' WhatsApp group
+
+Set `WHATSAPP_GROUP_URL` (e.g. `https://chat.whatsapp.com/…`) and the "WhatsApp group join karo" button
+appears on the payment-success screen and the `/enroll/status` page — only after a confirmed payment.
+The link is never in the public page; it is returned by the private status API. Anything that is not an
+https WhatsApp link is ignored. Leave it empty to hide the button. It is read at runtime: change it on
+Render and restart, no rebuild needed.
+
 ## Receipts / GST invoices
 
 * Numbering: `AW/2026-27/00001` — per Indian financial year, gap-free, safe under concurrency.

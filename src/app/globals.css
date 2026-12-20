@@ -45,6 +45,8 @@ section.tint{background:var(--tint)}
 .btn-pro{background:var(--purple); color:#fff; box-shadow:0 4px 0 #12001d}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
 .btn-wide{width:100%}
+.btn-wa{background:#15803d; color:#fff; box-shadow:0 3px 0 #0f5f2d}
+.btn-wa:hover{background:#166534}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 4px 0 #c48e00, 0 0 0 0 rgba(253,184,0,.55)} 50%{box-shadow:0 4px 0 #c48e00, 0 0 0 12px rgba(253,184,0,0)}}
 

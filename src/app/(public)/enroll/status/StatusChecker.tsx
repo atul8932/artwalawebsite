@@ -98,6 +98,16 @@ export function StatusChecker() {
           )}
         </div>
       )}
+      {status?.status === 'CONFIRMED' && status.enrollment?.whatsappGroupUrl && (
+        <a
+          className="btn btn-wa"
+          href={status.enrollment.whatsappGroupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 WhatsApp group join karo
+        </a>
+      )}
       {token && status?.status !== 'CONFIRMED' && (
         <button type="button" className="btn btn-main" onClick={() => check(token)} disabled={busy}>
           {busy ? 'Check ho raha hai…' : 'Status dobara check karo'}

@@ -8,6 +8,7 @@ import { verifyPaymentSignature } from '@/lib/razorpay/signature';
 import { finalizeCapturedPayment, upsertPaymentFromRazorpay, audit } from '@/features/enrollments/finalize';
 import { canTransition } from '@/features/enrollments/state';
 import { sessionByToken } from './checkout-service';
+import { whatsappGroupLink } from './group-link';
 import { formatShortDateIST } from '@/utils/time';
 import { invoiceDownloadUrl } from '@/features/notifications/enqueue';
 import type { CheckoutPublicStatus } from '@/types/domain';
@@ -21,6 +22,8 @@ export interface PublicPaymentStatus {
     amountPaise: number;
     startDateText: string;
     invoiceUrl: string | null;
+    /** Students' WhatsApp group; only present once the payment is confirmed. */
+    whatsappGroupUrl: string | null;
   };
   /** For de-duplicating the analytics purchase event in the browser. */
   transactionId?: string;
@@ -145,6 +148,7 @@ export async function getCheckoutStatus(
         amountPaise: e.amountPaise,
         startDateText: formatShortDateIST(e.batch.startsAt),
         invoiceUrl: e.invoice ? invoiceDownloadUrl(e.invoice.number) : null,
+        whatsappGroupUrl: whatsappGroupLink(),
       },
       transactionId: e.enrollmentCode,
     };
