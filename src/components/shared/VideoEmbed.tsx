@@ -43,7 +43,9 @@ export function VideoEmbed({
   const yt = youtubeEmbed(url);
   if (playing) {
     return (
-      <div className={className + ' vplayer'} style={style}>
+      // The box is a brand-new element after the click, so the scroll-reveal observer never marks it `.on`
+      // and `.anim .rv:not(.on)` would leave it faded (opacity .25). It is already on screen: mark it shown.
+      <div className={className + ' vplayer on'} style={style}>
         {yt ? (
           <iframe
             src={yt}
