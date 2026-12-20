@@ -112,7 +112,7 @@ export function HeroSection({ data }: { data: LandingData }) {
                 aria-label={`Message us on WhatsApp ${waLabel}`}
               >
                 {/* WhatsApp glyph: Material Design Icons (community), MIT licence. WhatsApp is a trademark of WhatsApp LLC. */}
-                <svg className="wa-logo" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
+                <svg className="wa-logo" viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
                   <defs>
                     <radialGradient id="waDisc" cx=".35" cy=".25" r=".95">
                       <stop offset="0" stopColor="#8df5a3" />
