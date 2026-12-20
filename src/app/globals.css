@@ -78,9 +78,13 @@ nav .btn{padding:9px 16px; font-size:15px}
 .hero h1{font-size:clamp(30px,4.1vw,46px); font-weight:800}
 .wa-card{background:#fff; border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; text-align:center}
 .wa-card p{margin:0; color:var(--ink); font-size:15px; font-weight:600; line-height:1.4}
-.wa-btn{display:flex; align-items:center; justify-content:center; background:#15803d; color:#fff; text-decoration:none; font-family:var(--display); font-weight:700; font-size:clamp(16px,4.6vw,20px); border-radius:12px; padding:13px 14px; box-shadow:0 3px 0 #0f5f2d; white-space:nowrap; transition:transform .15s}
-.wa-btn:hover{background:#166534; transform:translateY(-1px)}
-.wa-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #0f5f2d}
+.wa-btn{display:flex; align-items:center; justify-content:center; gap:12px; background:#25d366; color:#04230f; text-decoration:none; border-radius:14px; padding:10px 16px; box-shadow:0 3px 0 #168a43; transition:transform .15s}
+.wa-btn:hover{background:#2fe173; transform:translateY(-1px)}
+.wa-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #168a43}
+.wa-logo{flex:none; display:block}
+.wa-label{display:flex; flex-direction:column; text-align:left; line-height:1.15}
+.wa-label small{font-size:13px; font-weight:600}
+.wa-label b{font-family:var(--display); font-weight:800; font-size:clamp(19px,5.4vw,24px); white-space:nowrap}
 .hero h1 em{font-style:normal; color:var(--amber)}
 .hero .lead{font-size:18px; color:#e8dcf1; margin-top:12px}
 @media (min-width:821px){
