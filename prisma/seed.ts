@@ -28,7 +28,7 @@ async function main() {
     create: {
       slug: 'zero-se-realistic-portrait',
       title: 'Zero se Realistic Portrait',
-      totalClasses: 45,
+      totalClasses: 75,
       accessDays: 90,
     },
     update: {},

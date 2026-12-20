@@ -14,7 +14,7 @@ type Client = Tx | ReturnType<typeof db>;
 
 export function batchLabel(b: { number: number | null; name: string | null; showNumber: boolean }): string {
   if (b.showNumber && b.number != null) return b.name?.trim() || `Batch ${b.number}`;
-  return 'Next Batch';
+  return 'Batch';
 }
 
 /** The batch shown on the site: the earliest OPEN batch whose enrollment hasn't closed yet. */
@@ -53,7 +53,7 @@ export async function loadSeatUsage(
   now = new Date(),
   excludeReservationId?: string,
 ): Promise<SeatUsage> {
-  const [enr, res, resTiers] = await Promise.all([
+  const [enr, res, resTiers, prior] = await Promise.all([
     client.enrollment.groupBy({
       by: ['plan', 'priceTier'],
       where: { batchId, status: 'CONFIRMED', order: { livemode: razorpayMode() === 'live' } },
@@ -81,6 +81,7 @@ export async function loadSeatUsage(
       },
       _count: { _all: true },
     }),
+    client.batch.findUnique({ where: { id: batchId }, select: { priorBasicSold: true, priorProSold: true } }),
   ]);
   const confirmed: PlanCounts = { BASIC: 0, PRO: 0 };
   const reserved: PlanCounts = { BASIC: 0, PRO: 0 };
@@ -90,6 +91,9 @@ export async function loadSeatUsage(
     tierUsage[r.plan][r.priceTier as PriceTier] =
       (tierUsage[r.plan][r.priceTier as PriceTier] ?? 0) + r._count._all;
   }
+  // Offline enrollments from before the website count as sold seats (they are not in the tier counts).
+  confirmed.BASIC += prior?.priorBasicSold ?? 0;
+  confirmed.PRO += prior?.priorProSold ?? 0;
   for (const r of res) reserved[r.plan] += r._count._all;
   for (const r of resTiers) {
     tierUsage[r.plan][r.priceTier as PriceTier] =
@@ -158,6 +162,9 @@ export interface PublicPlanPrice {
 export interface PublicAvailability {
   batchId: string;
   filled: number;
+  /** Students who bought each plan (includes offline enrollments entered by the admin). */
+  basicJoined: number;
+  proJoined: number;
   totalCapacity: number;
   proRemaining: number;
   basicAvailable: boolean;
@@ -214,6 +221,8 @@ export async function loadPublicAvailability(batchId: string): Promise<PublicAva
   return {
     batchId: b.id,
     filled: a.filled,
+    basicJoined: usage.confirmed.BASIC,
+    proJoined: usage.confirmed.PRO,
     totalCapacity: b.totalCapacity,
     proRemaining: a.proRemaining,
     basicAvailable: a.basicAvailable && b.basicActive,

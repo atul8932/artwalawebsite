@@ -448,6 +448,35 @@ describe('recovery & late payments', () => {
     await webhook(webhookEvent('payment.captured', rzp.pay(oa.razorpayOrderId), 'evt_late'));
     expect(await db().enrollment.count()).toBe(1);
   });
+  it('counts students who joined offline before the website, per plan, and keeps selling normally after', async () => {
+    const batch = await seedBatch({ total: 100, pro: 25 });
+    await db().batch.update({ where: { id: batch.id }, data: { priorBasicSold: 23, priorProSold: 7 } });
+    memoryKV().clear();
+    let r = await body(await availability(req('/api/availability'), ctx()));
+    expect(r.json.data).toMatchObject({
+      filled: 30,
+      basicJoined: 23,
+      proJoined: 7,
+      totalCapacity: 100,
+      proRemaining: 18,
+      basicAvailable: true,
+    });
+
+    // A normal purchase afterwards still works and adds one on top.
+    const { token } = await startCheckout();
+    const o = (await order(token)).json.data;
+    await webhook(webhookEvent('payment.captured', rzp.pay(o.razorpayOrderId), 'evt_prior'));
+    memoryKV().clear();
+    r = await body(await availability(req('/api/availability'), ctx()));
+    expect(r.json.data).toMatchObject({ filled: 31, basicJoined: 24, proJoined: 7 });
+
+    // Offline sales fill real seats: nothing is left to sell once they use up the batch.
+    await db().batch.update({ where: { id: batch.id }, data: { priorBasicSold: 93 } });
+    memoryKV().clear();
+    r = await body(await availability(req('/api/availability'), ctx()));
+    expect(r.json.data).toMatchObject({ basicAvailable: false, proAvailable: false });
+  });
+
   it('public availability counts only confirmed seats and never exposes personal data', async () => {
     await seedBatch();
     const { token } = await startCheckout();

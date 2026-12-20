@@ -41,7 +41,7 @@ function fallbackBatch(now = new Date()): PublicBatch {
   const start = mondayAfterClose(close);
   return {
     id: 'fallback',
-    label: 'Next Batch',
+    label: 'Batch',
     startDateText: formatShortDateIST(start),
     startWeekday: weekdayIST(start),
     startsAt: start.toISOString(),
@@ -50,7 +50,7 @@ function fallbackBatch(now = new Date()): PublicBatch {
     totalCapacity: 200,
     proCapacity: 25,
     accessDays: 90,
-    totalClasses: 45,
+    totalClasses: 75,
     plans: {
       BASIC: { amountPaise: 149_900, compareAtPaise: 199_900, tier: 'LAUNCH', active: true },
       PRO: { amountPaise: 399_900, compareAtPaise: null, tier: 'REGULAR', active: true },

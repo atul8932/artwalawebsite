@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'Artwala Academy',
-    title: 'Sirf 45 Classes mein Zero se Realistic Portrait 🎨 · Artwala Academy',
+    title: 'Sirf 75 Classes mein Zero se Realistic Portrait 🎨 · Artwala Academy',
     description:
-      '45 classes mein zero se realistic portrait. Harsh Vardhan aur Megha Sharma ke saath, Hinglish mein.',
+      '75 classes mein zero se realistic portrait. Harsh Vardhan aur Megha Sharma ke saath, Hinglish mein.',
     locale: 'en_IN',
     images: [
       {
@@ -72,7 +72,7 @@ export default async function HomePage() {
         <SocialProof content={content} />
         <BeforeAfterSection items={data.beforeAfter} />
         <DemoVideo content={content} />
-        <TestimonialsSection items={data.testimonials} content={content} showPlaceholders={placeholders} />
+        <TestimonialsSection items={data.testimonials} content={content} />
         <MasterpieceMarquee items={data.masterpieces} />
         <CourseEligibility />
         <HybridLearningSection />

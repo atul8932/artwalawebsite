@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: 'Artwala Academy Portrait Course', template: '%s · Artwala Academy' },
   description:
-    '45 classes mein zero se realistic portrait. Harsh Vardhan aur Megha Sharma ke saath, Hinglish mein.',
+    '75 classes mein zero se realistic portrait. Harsh Vardhan aur Megha Sharma ke saath, Hinglish mein.',
   applicationName: 'Artwala Academy',
   manifest: '/manifest.webmanifest',
   icons: {

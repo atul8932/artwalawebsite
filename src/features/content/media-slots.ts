@@ -29,7 +29,7 @@ export const SINGLE_SLOT_GROUPS: SlotGroup[] = [
     id: 'hero',
     section: '1 · Hero (top of the page)',
     where:
-      'Purple top section, next to "Sirf 45 Classes mein Zero se Realistic Portrait". Right side on laptop/desktop, below the heading on phones. Plays when the visitor taps ▶.',
+      'Purple top section, next to "Sirf 75 Classes mein Zero se Realistic Portrait". Right side on laptop/desktop, below the heading on phones. Plays when the visitor taps ▶.',
     recommended: 'Video: YouTube link or MP4, 16:9 landscape, ~90 seconds. Poster: 1280×720 JPG/WebP.',
     slots: [
       { key: 'heroVideoUrl', kind: 'VIDEO', label: 'Hero video (90 sec intro)' },

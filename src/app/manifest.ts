@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Artwala Academy — Portrait Course',
     short_name: 'Artwala',
-    description: '45 classes mein zero se realistic portrait.',
+    description: '75 classes mein zero se realistic portrait.',
     start_url: '/?source=pwa',
     scope: '/',
     display: 'standalone',

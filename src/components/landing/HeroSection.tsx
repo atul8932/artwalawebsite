@@ -6,12 +6,15 @@ import { Icon } from './IconSprite';
 import type { LandingData } from '@/features/content/landing-data';
 import { formatINR } from '@/utils/money';
 import { dialDigits, whatsappHref } from '@/utils/phone';
+import { listPricePaise } from './offer';
 
 const d = (n: number) => ({ '--d': n }) as CSSProperties;
 
 export function HeroSection({ data }: { data: LandingData }) {
   const { batch, content } = data;
   const basic = batch.plans.BASIC;
+  const list = listPricePaise(batch);
+  const proLeft = data.availability ? data.availability.proRemaining : batch.proCapacity;
   const waNumber = content.business.whatsappSupport ?? content.business.phone;
   const waDigits = dialDigits(waNumber);
   const waLabel =
@@ -33,7 +36,7 @@ export function HeroSection({ data }: { data: LandingData }) {
     <section className="band hero" id="hero">
       <div className="in">
         <div className="copy">
-          <span className="kicker rv">2-month guided portrait program</span>
+          <span className="kicker rv">3-month guided portrait program</span>
           <h1 className="rv" style={d(1)}>
             Sirf {batch.totalClasses} Classes mein <em>Zero se Realistic Portrait</em> 🎨
           </h1>
@@ -41,17 +44,25 @@ export function HeroSection({ data }: { data: LandingData }) {
             No art background needed. Pencil pakadna bhi nahi aata? Perfect, yahin se shuru karenge.
           </p>
           <div className="chips rv" style={d(3)}>
-            <span className="chip">🎥 {batch.totalClasses} recorded classes</span>
-            <span className="chip">🔴 LIVE doubts 2×/week</span>
+            <span className="chip">🎥 {batch.totalClasses} recorded + live classes</span>
+            <span className="chip">🔴 LIVE doubts 3×/week</span>
             <a className="chip pro" href="#pricing">
-              ⭐ Pro: only <span>{batch.proCapacity}</span> seats
+              ⭐ Pro: only <span>{proLeft}</span> seats left
             </a>
           </div>
           <div className="rv" style={{ ...d(4), display: 'flex', flexDirection: 'column', gap: 8 }}>
             <JoinButton className="btn btn-main btn-wide pulse" location="hero">
-              Join <span>{batch.label}</span> @ {basic ? formatINR(basic.amountPaise) : ''} →
+              Join Batch Now @ {basic ? formatINR(basic.amountPaise) : ''} →
             </JoinButton>
-            <span className="micro">✓ UPI / Card &nbsp; ✓ Instant access</span>
+            <span className="micro">
+              {list && basic ? (
+                <>
+                  <s>{formatINR(list)}</s> <b>{formatINR(basic.amountPaise)}</b> · Only for first{' '}
+                  {batch.totalCapacity} students ·{' '}
+                </>
+              ) : null}
+              ✓ UPI / Card &nbsp; ✓ Instant access
+            </span>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>

@@ -26,7 +26,7 @@ export default function OgImage() {
         <span>WALA ACADEMY</span>
       </div>
       <div style={{ fontSize: 72, fontWeight: 800, marginTop: 40, lineHeight: 1.1 }}>
-        Sirf 45 Classes mein
+        Sirf 75 Classes mein
       </div>
       <div style={{ fontSize: 72, fontWeight: 800, color: '#fdb800', lineHeight: 1.1 }}>
         Zero se Realistic Portrait

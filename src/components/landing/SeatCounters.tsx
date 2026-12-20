@@ -1,8 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 
-type Snapshot = { filled: number; totalCapacity: number };
+export type Snapshot = {
+  filled: number;
+  totalCapacity: number;
+  basicJoined: number | null;
+  proJoined: number | null;
+};
 let inflight: Promise<Snapshot | null> | null = null;
+
+const num = (v: unknown) => (typeof v === 'number' ? v : null);
 
 /** One shared request for every counter on the page (the endpoint is CDN-cached for ~10 s). */
 function fetchSnapshot(): Promise<Snapshot | null> {
@@ -10,7 +17,12 @@ function fetchSnapshot(): Promise<Snapshot | null> {
     .then((r) => (r.ok ? r.json() : null))
     .then((j) =>
       j?.ok && typeof j.data?.filled === 'number' && typeof j.data?.totalCapacity === 'number'
-        ? { filled: j.data.filled as number, totalCapacity: j.data.totalCapacity as number }
+        ? {
+            filled: j.data.filled as number,
+            totalCapacity: j.data.totalCapacity as number,
+            basicJoined: num(j.data.basicJoined),
+            proJoined: num(j.data.proJoined),
+          }
         : null,
     )
     .catch(() => null)
@@ -33,7 +45,7 @@ function useSnapshot(initial: Snapshot | null, live: boolean) {
   return snap;
 }
 
-/** "100 left" — total seats minus the students who have already bought the course. */
+/** "70 left" — total seats minus the students who have already bought the course. */
 export function SeatsLeft({ initial, live }: { initial: Snapshot | null; live: boolean }) {
   const snap = useSnapshot(initial, live);
   if (!snap) return null;
@@ -46,13 +58,22 @@ export function SeatsLeft({ initial, live }: { initial: Snapshot | null; live: b
   );
 }
 
-/** "37 students joined" next to the price (hidden while nobody has joined yet). */
-export function JoinedCount({ initial, live }: { initial: Snapshot | null; live: boolean }) {
+/** "23 students joined" for one plan (hidden while nobody has joined yet). */
+export function JoinedCount({
+  initial,
+  live,
+  plan,
+}: {
+  initial: Snapshot | null;
+  live: boolean;
+  plan: 'BASIC' | 'PRO';
+}) {
   const snap = useSnapshot(initial, live);
-  if (!snap || snap.filled < 1) return null;
+  const n = plan === 'PRO' ? snap?.proJoined : snap?.basicJoined;
+  if (n == null || n < 1) return null;
   return (
     <small className="joined">
-      👥 <b>{snap.filled}</b> student{snap.filled === 1 ? '' : 's'} joined
+      👥 <b>{n}</b> student{n === 1 ? '' : 's'} joined
     </small>
   );
 }

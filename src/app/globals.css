@@ -299,6 +299,9 @@ details[open] summary::after{transform:rotate(45deg)}
 .pprice s{color:var(--muted); font-size:20px}
 .pprice small{color:var(--muted)}
 .pprice .joined b{font-family:inherit; font-size:inherit; font-weight:800}
+.only100{flex-basis:100%; display:inline-block; width:fit-content; background:#fff3cd; color:#7a4b00; font-weight:700; font-size:13px; border-radius:999px; padding:3px 12px}
+.micro s{opacity:.7}
+.micro b{color:#fdb800}
 .pprice .joined{flex-basis:100%; color:#15803d; font-weight:600; font-size:15px}
 .seatsleft .tm{font-family:var(--display); font-weight:800; font-size:18px}
 .ladder{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; text-align:center; font-size:13px}

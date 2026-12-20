@@ -14,7 +14,7 @@ export function FinalCTA({ batch }: { batch: PublicBatch }) {
         </span>
         <h2 className="rv">{batch.totalClasses} classes baad, aapki pehli realistic portrait 🎨</h2>
         <JoinButton className="btn btn-main pulse" style={{ minWidth: 280 }} location="final_cta">
-          Join Now @ {basic ? formatINR(basic.amountPaise) : ''} →
+          Join Batch Now @ {basic ? formatINR(basic.amountPaise) : ''} →
         </JoinButton>
       </div>
     </section>

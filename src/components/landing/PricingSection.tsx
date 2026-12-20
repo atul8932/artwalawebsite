@@ -1,11 +1,8 @@
 import { JoinButton } from '@/components/shared/JoinButton';
 import { JoinedCount, SeatsLeft } from './SeatCounters';
 import type { LandingData } from '@/features/content/landing-data';
-import type { PublicBatch } from '@/features/batches/service';
 import { formatINR, perClassINR } from '@/utils/money';
-import { IST_TIMEZONE } from '@/utils/time';
-
-const TIER_NAME = { FOUNDING: 'Founding', LAUNCH: 'Launch', REGULAR: 'Regular' } as const;
+import { listPricePaise } from './offer';
 
 export function accessText(days: number) {
   if (days % 30 === 0) {
@@ -15,66 +12,27 @@ export function accessText(days: number) {
   return `${days} days`;
 }
 
-/** "till Sunday" when the price ends within a week, else "till 14 Dec" (IST). */
-function tillText(endsAt: string | null, fallback: string) {
-  const end = Date.parse(endsAt ?? fallback) - 1000;
-  if (!Number.isFinite(end)) return '';
-  const within = end - Date.now() < 7 * 86_400_000;
-  return (
-    'till ' +
-    new Date(end).toLocaleDateString(
-      'en-IN',
-      within
-        ? { weekday: 'long', timeZone: IST_TIMEZONE }
-        : { day: 'numeric', month: 'short', timeZone: IST_TIMEZONE },
-    )
-  );
-}
-
-function Ladder({ batch }: { batch: PublicBatch }) {
-  return (
-    <div className="ladder">
-      {batch.ladder.map((s) => {
-        if (s.state === 'done')
-          return (
-            <div className="done" key={s.tier}>
-              <span>{TIER_NAME[s.tier]}</span>
-              <b>{formatINR(s.amountPaise)}</b>
-              <span>{s.soldOut ? 'sold out' : 'ended'}</span>
-            </div>
-          );
-        if (s.state === 'now')
-          return (
-            <div className="now" key={s.tier}>
-              <span>{TIER_NAME[s.tier]} · now</span>
-              <b>{formatINR(s.amountPaise)}</b>
-              <span>{s.tier === 'REGULAR' ? 'current' : tillText(s.endsAt, batch.enrollmentClosesAt)}</span>
-            </div>
-          );
-        return (
-          <div key={s.tier}>
-            <span>{TIER_NAME[s.tier]}</span>
-            <b>{formatINR(s.amountPaise)}</b>
-            <span>coming</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 export function PricingSection({ data }: { data: LandingData }) {
   const { batch, availability } = data;
   const basic = batch.plans.BASIC;
   const pro = batch.plans.PRO;
-  const snapshot = availability ? { filled: availability.filled, totalCapacity: batch.totalCapacity } : null;
+  const list = listPricePaise(batch);
+  const proLeft = availability ? availability.proRemaining : batch.proCapacity;
+  const snapshot = availability
+    ? {
+        filled: availability.filled,
+        totalCapacity: batch.totalCapacity,
+        basicJoined: availability.basicJoined ?? null,
+        proJoined: availability.proJoined ?? null,
+      }
+    : null;
   const basicSoldOut = availability ? !availability.basicAvailable : false;
   const proSoldOut = availability ? !availability.proAvailable : false;
   return (
     <section className="band" id="pricing">
       <div className="in">
         <div className="sec-head">
-          <span className="kicker">Join the next batch</span>
+          <span className="kicker">Join the batch now</span>
           <h2 className="rv">
             <span>{batch.label}</span> starts{' '}
             <span className="date-pill">
@@ -89,13 +47,13 @@ export function PricingSection({ data }: { data: LandingData }) {
               <h3>Zero se Realistic Portrait · Basic</h3>
               <div className="pprice">
                 <b>{formatINR(basic.amountPaise)}</b>
-                {basic.compareAtPaise ? <s>{formatINR(basic.compareAtPaise)}</s> : null}
+                {list ? <s>{formatINR(list)}</s> : null}
                 <small>= sirf {perClassINR(basic.amountPaise, batch.totalClasses)} per class</small>
-                <JoinedCount initial={snapshot} live={data.live} />
+                <span className="only100">Only for first {batch.totalCapacity} students</span>
+                <JoinedCount initial={snapshot} live={data.live} plan="BASIC" />
               </div>
-              <Ladder batch={batch} />
               <ul className="incl">
-                <li>{batch.totalClasses} recorded classes (every day 1 new class, Mon–Fri)</li>
+                <li>{batch.totalClasses} recorded + live classes</li>
                 <li>LIVE doubt sessions, hafte mein 2 baar</li>
                 <li>Homework upload + instant AI feedback</li>
                 <li>{accessText(batch.accessDays)} course access</li>
@@ -108,7 +66,7 @@ export function PricingSection({ data }: { data: LandingData }) {
                 </button>
               ) : (
                 <JoinButton className="btn btn-main btn-wide pulse" plan="BASIC" location="pricing_basic">
-                  Join <span>{batch.label}</span> @ {formatINR(basic.amountPaise)} →
+                  Join Batch Now @ {formatINR(basic.amountPaise)} →
                 </JoinButton>
               )}
               <div className="pay-row">
@@ -128,7 +86,7 @@ export function PricingSection({ data }: { data: LandingData }) {
                   '🔥 SOLD OUT'
                 ) : (
                   <>
-                    🔥 ONLY <span>{batch.proCapacity}</span> SEATS
+                    🔥 ONLY <span>{proLeft}</span> SEATS LEFT
                   </>
                 )}
               </span>
@@ -138,6 +96,7 @@ export function PricingSection({ data }: { data: LandingData }) {
               </h3>
               <div className="pprice">
                 <b style={{ fontSize: 38 }}>{formatINR(pro.amountPaise)}</b>
+                <JoinedCount initial={snapshot} live={data.live} plan="PRO" />
               </div>
               <ul className="incl">
                 <li>Basic ka sab kuch</li>
@@ -147,7 +106,9 @@ export function PricingSection({ data }: { data: LandingData }) {
                 <li>
                   <b>Har artwork ka personal review</b>
                 </li>
-                <li>Doubts pe pehli priority</li>
+                <li>
+                  <b>Personal Whatsapp Support</b>
+                </li>
               </ul>
               {proSoldOut ? (
                 <button type="button" className="btn btn-pro btn-wide" disabled>

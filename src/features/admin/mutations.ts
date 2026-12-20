@@ -38,6 +38,8 @@ export const batchInputSchema = z
     totalCapacity: z.number().int().min(1).max(100_000),
     proCapacity: z.number().int().min(0).max(100_000),
     proCountsTowardTotal: z.boolean(),
+    priorBasicSold: z.number().int().min(0).max(100_000).default(0),
+    priorProSold: z.number().int().min(0).max(100_000).default(0),
     basicActive: z.boolean(),
     proActive: z.boolean(),
     accessDays: z.number().int().min(1).max(3650),
@@ -53,6 +55,18 @@ export const batchInputSchema = z
         code: 'custom',
         path: ['startsAt'],
         message: 'Batch must start after enrollment closes',
+      });
+    if (b.priorProSold > b.proCapacity)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['priorProSold'],
+        message: 'Pro sold before the website cannot exceed Pro seats',
+      });
+    if (b.priorBasicSold + (b.proCountsTowardTotal ? b.priorProSold : 0) > b.totalCapacity)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['priorBasicSold'],
+        message: 'Sold before the website cannot exceed total seats',
       });
     if (b.proCapacity > b.totalCapacity)
       ctx.addIssue({ code: 'custom', path: ['proCapacity'], message: 'Pro seats cannot exceed total seats' });
@@ -163,8 +177,8 @@ export async function updateBatch(id: string, input: BatchInput, admin: AdminCon
       where: { batchId: id, status: 'CONFIRMED' },
       _count: { _all: true },
     });
-    const pro = confirmed.find((c) => c.plan === 'PRO')?._count._all ?? 0;
-    const basic = confirmed.find((c) => c.plan === 'BASIC')?._count._all ?? 0;
+    const pro = (confirmed.find((c) => c.plan === 'PRO')?._count._all ?? 0) + input.priorProSold;
+    const basic = (confirmed.find((c) => c.plan === 'BASIC')?._count._all ?? 0) + input.priorBasicSold;
     if (input.proCapacity < pro)
       throw Errors.validation(`Pro seats cannot be lower than confirmed Pro enrollments (${pro}).`);
     if (input.totalCapacity < basic + (input.proCountsTowardTotal ? pro : 0))

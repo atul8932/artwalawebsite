@@ -15,6 +15,8 @@ export interface BatchFormInitial {
   totalCapacity: number;
   proCapacity: number;
   proCountsTowardTotal: boolean;
+  priorBasicSold: number;
+  priorProSold: number;
   basicActive: boolean;
   proActive: boolean;
   accessDays: number;
@@ -57,6 +59,8 @@ export function BatchForm({ id, initial }: { id?: string; initial: BatchFormInit
           totalCapacity: num('totalCapacity'),
           proCapacity: num('proCapacity'),
           proCountsTowardTotal: f.get('proCountsTowardTotal') === 'on',
+          priorBasicSold: num('priorBasicSold') ?? 0,
+          priorProSold: num('priorProSold') ?? 0,
           basicActive: f.get('basicActive') === 'on',
           proActive: f.get('proActive') === 'on',
           accessDays: num('accessDays'),
@@ -106,7 +110,7 @@ export function BatchForm({ id, initial }: { id?: string; initial: BatchFormInit
       <label>
         <span>
           <input name="showNumber" type="checkbox" defaultChecked={initial.showNumber} /> Show &quot;Batch
-          N&quot; publicly (else &quot;Next Batch&quot;)
+          N&quot; publicly (else &quot;Batch&quot;)
         </span>
       </label>
       <label>
@@ -149,6 +153,18 @@ export function BatchForm({ id, initial }: { id?: string; initial: BatchFormInit
           Pro seats count toward total
         </span>
       </label>
+      <label>
+        Basic already sold before the website
+        <input name="priorBasicSold" type="number" min={0} defaultValue={initial.priorBasicSold} />
+      </label>
+      <label>
+        Pro already sold before the website
+        <input name="priorProSold" type="number" min={0} defaultValue={initial.priorProSold} />
+      </label>
+      <p className="muted" style={{ gridColumn: '1 / -1' }}>
+        Students who joined offline before the site. They are counted as sold seats on the public page and in
+        seats left. Enter only real numbers.
+      </p>
       <label>
         <span>
           <input name="basicActive" type="checkbox" defaultChecked={initial.basicActive} /> Basic plan on sale
