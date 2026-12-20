@@ -104,6 +104,12 @@ export async function verifyCheckoutPayment(input: {
   return getCheckoutStatus(input.checkoutToken, { reconcile: false });
 }
 
+function groupLinkFor(plan: 'BASIC' | 'PRO') {
+  const url = whatsappGroupLink(plan);
+  if (!url) logger.warn('WhatsApp group link not configured for plan', { plan });
+  return url;
+}
+
 /** Customer-facing status, guarded by the unguessable checkout token. Optionally reconciles a stuck order on demand. */
 export async function getCheckoutStatus(
   checkoutToken: string,
@@ -148,7 +154,7 @@ export async function getCheckoutStatus(
         amountPaise: e.amountPaise,
         startDateText: formatShortDateIST(e.batch.startsAt),
         invoiceUrl: e.invoice ? invoiceDownloadUrl(e.invoice.number) : null,
-        whatsappGroupUrl: whatsappGroupLink(e.plan),
+        whatsappGroupUrl: groupLinkFor(e.plan),
       },
       transactionId: e.enrollmentCode,
     };

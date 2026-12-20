@@ -5,6 +5,11 @@ const BASIC = 'https://chat.whatsapp.com/HKh3wBayRjHCzy1ovdNBnE?s=cl&p=i&iam=2';
 const PRO = 'https://chat.whatsapp.com/If0umSEmSHB5uv2VG4dXj9?s=cl&p=i&iam=2';
 
 describe('safeWhatsappLink', () => {
+  it('accepts a link pasted with quotes or spaces', () => {
+    expect(safeWhatsappLink(` "${BASIC}" `)).toBe(BASIC);
+    expect(safeWhatsappLink(`'${BASIC}'`)).toBe(BASIC);
+  });
+
   it('accepts WhatsApp group and channel invite links', () => {
     expect(safeWhatsappLink(BASIC)).toBe(BASIC);
     expect(safeWhatsappLink('  https://whatsapp.com/channel/0029VaXyz  ')).toBe(

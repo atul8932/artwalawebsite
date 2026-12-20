@@ -11,7 +11,13 @@ import 'server-only';
 export function safeWhatsappLink(raw: string | undefined): string | null {
   if (!raw) return null;
   try {
-    const u = new URL(raw.trim());
+    // Tolerate quotes / stray spaces pasted along with the link into an env-var field.
+    const u = new URL(
+      raw
+        .trim()
+        .replace(/^["']+|["']+$/g, '')
+        .trim(),
+    );
     const host = u.hostname.toLowerCase();
     const ok = u.protocol === 'https:' && (host === 'wa.me' || host.endsWith('whatsapp.com'));
     return ok ? u.toString() : null;
