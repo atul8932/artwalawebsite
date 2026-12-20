@@ -177,10 +177,17 @@ nav .btn{padding:9px 16px; font-size:15px}
 }
 
 /* masterpieces marquee */
-.marquee{overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track-m{display:flex; gap:14px; width:max-content; animation:slide 38s linear infinite; padding-block:6px}
-.track-m.rev{animation-direction:reverse; animation-duration:44s}
-.marquee:hover .track-m{animation-play-state:paused}
+.marquee-wrap{position:relative}
+.marquee{overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; cursor:grab; mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.dragging{cursor:grabbing; user-select:none}
+.marquee.dragging img{pointer-events:none}
+.track-m{display:flex; gap:14px; width:max-content; padding-block:6px}
+.m-arrow{position:absolute; top:calc(50% - 20px); z-index:2; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#2b0a3d; font-size:26px; line-height:1; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.35); display:grid; place-items:center; padding:0 0 3px}
+.m-arrow.prev{left:10px}
+.m-arrow.next{right:10px}
+.m-arrow:hover{background:#fff}
+@media (hover:none){.m-arrow{display:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
 .mp{width:200px; flex:none; display:flex; flex-direction:column; gap:6px}
 .mp .ph{aspect-ratio:4/5; min-height:0; font-size:13px}

@@ -1,14 +1,16 @@
 import { JoinButton } from '@/components/shared/JoinButton';
 import type { PublicArtwork } from '@/features/content/service';
 import { ArtworkBox } from './Artwork';
+import { MarqueeScroller } from './MarqueeScroller';
+import { MARQUEE_COPIES as COPIES } from './marquee-config';
 import { cdnImage } from '@/lib/media/image-url';
 
 type Card = { key: string; art: PublicArtwork | null; n: number };
 
 function Row({ cards, reverse }: { cards: Card[]; reverse?: boolean }) {
-  // The list is rendered twice for a seamless loop; the copy is hidden from assistive tech.
-  const render = (c: Card, copy: boolean) => (
-    <div className="mp" key={(copy ? 'b-' : 'a-') + c.key} aria-hidden={copy || undefined}>
+  // The list is rendered several times for a seamless loop; the copy is hidden from assistive tech.
+  const render = (c: Card, copy: boolean, i: number) => (
+    <div className="mp" key={i + '-' + c.key} aria-hidden={copy || undefined}>
       <ArtworkBox
         src={c.art ? cdnImage(c.art.imageUrl, 200) : null}
         alt={c.art?.imageAlt ?? (c.art ? `${c.art.studentName} ka final artwork` : '')}
@@ -25,12 +27,9 @@ function Row({ cards, reverse }: { cards: Card[]; reverse?: boolean }) {
     </div>
   );
   return (
-    <div className="marquee">
-      <div className={'track-m' + (reverse ? ' rev' : '')}>
-        {cards.map((c) => render(c, false))}
-        {cards.map((c) => render(c, true))}
-      </div>
-    </div>
+    <MarqueeScroller reverse={reverse}>
+      {Array.from({ length: COPIES }, (_, i) => cards.map((c) => render(c, i > 0, i)))}
+    </MarqueeScroller>
   );
 }
 
