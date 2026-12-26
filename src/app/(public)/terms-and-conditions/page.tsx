@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DocPage, PlainText, V } from '@/components/shared/DocPage';
+import { DocPage, PlainText } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
 import { telHref } from '@/utils/phone';
 
@@ -26,9 +26,9 @@ export default async function TermsPage() {
       ) : (
         <>
           <p>
-            Yeh terms aapke aur <V value={b.legalName} label="registered business name" /> (&quot;Artwala
-            Academy&quot;) ke beech &quot;Zero se Realistic Portrait&quot; online course ke liye lagu hoti
-            hain. Enroll karke aap in terms ko accept karte ho.
+            Yeh terms aapke aur {b.legalName ?? b.brandName} (&quot;Artwala Academy&quot;) ke beech &quot;Zero
+            se Realistic Portrait&quot; online course ke liye lagu hoti hain. Enroll karke aap in terms ko
+            accept karte ho.
           </p>
           <h2>1. Course</h2>
           <ul>
@@ -72,10 +72,7 @@ export default async function TermsPage() {
             WhatsApp/email pe denge.
           </p>
           <h2>8. Law</h2>
-          <p>
-            Yeh terms Indian law ke tahat hain; jurisdiction: <V value={null} label="city for jurisdiction" />
-            .
-          </p>
+          <p>Yeh terms Indian law ke tahat hain.</p>
           <h2>9. Contact</h2>
           <p>
             {b.supportEmail}
@@ -84,8 +81,8 @@ export default async function TermsPage() {
                 {' · '}
                 <a href={telHref(b.phone)!}>{b.phone}</a>
               </>
-            ) : null}{' '}
-            · <V value={b.registeredAddress} label="registered address" />
+            ) : null}
+            {b.registeredAddress ? ` · ${b.registeredAddress}` : null}
           </p>
         </>
       )}

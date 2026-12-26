@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { DocPage, PlainText, V } from '@/components/shared/DocPage';
+import { DocPage, PlainText } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
 
 export const revalidate = 300;
@@ -71,11 +71,13 @@ export default async function PrivacyPolicyPage() {
             Agar student 18 saal se kam hai, to enrollment aur payment parent/guardian ki consent se hi hona
             chahiye.
           </p>
-          <h2>7. Contact / Grievance Officer</h2>
+          <h2>7. Contact{b.grievanceOfficerName ? ' / Grievance Officer' : null}</h2>
           <p>
-            <V value={b.grievanceOfficerName} label="Grievance Officer name" /> ·{' '}
-            <V value={b.grievanceOfficerEmail ?? b.supportEmail} label="email" /> · Address:{' '}
-            <V value={b.registeredAddress} label="registered address" />
+            {b.grievanceOfficerName ? `${b.grievanceOfficerName} · ` : null}
+            <a href={`mailto:${b.grievanceOfficerEmail ?? b.supportEmail}`}>
+              {b.grievanceOfficerEmail ?? b.supportEmail}
+            </a>
+            {b.registeredAddress ? ` · Address: ${b.registeredAddress}` : null}
           </p>
         </>
       )}

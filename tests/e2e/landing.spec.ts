@@ -67,7 +67,13 @@ test.describe('landing page', () => {
   });
 
   test('legal pages exist and admin is not indexable', async ({ page, request }) => {
-    for (const p of ['/privacy-policy', '/terms-and-conditions', '/refund-policy', '/contact']) {
+    for (const p of [
+      '/privacy-policy',
+      '/terms-and-conditions',
+      '/refund-policy',
+      '/money-back-guarantee',
+      '/contact',
+    ]) {
       expect((await request.get(p)).status()).toBe(200);
     }
     const robots = await (await request.get('/robots.txt')).text();

@@ -4,7 +4,7 @@ import { Logo } from '@/components/landing/Logo';
 import { Footer } from '@/components/landing/Footer';
 import { JsonLd, breadcrumbLd } from './JsonLd';
 import type { SiteContent } from '@/features/content/schema';
-import { showPlaceholders, siteUrl } from '@/config/site';
+import { siteUrl } from '@/config/site';
 
 /** Layout for policy/info pages — same branding (nav, footer, type) as the landing page. */
 export function DocPage({
@@ -43,17 +43,10 @@ export function DocPage({
           {children}
         </div>
       </main>
-      <Footer content={content} showPlaceholders={showPlaceholders()} logoHref="/" />
+      <Footer content={content} logoHref="/" />
       <JsonLd data={breadcrumbLd(siteUrl(), title, path)} />
     </>
   );
-}
-
-/** Renders a configured value, or a clearly flagged placeholder (never an invented value). */
-export function V({ value, label }: { value: string | null | undefined; label: string }) {
-  if (value) return <>{value}</>;
-  if (!showPlaceholders()) return null; // never show "[add in /admin/content]" to the public in production
-  return <span className="placeholder">[{label} — add in /admin/content]</span>;
 }
 
 /** Admin-supplied policy text (plain text; blank line = new paragraph). */

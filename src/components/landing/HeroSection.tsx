@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { JoinButton } from '@/components/shared/JoinButton';
 import { VideoEmbed } from '@/components/shared/VideoEmbed';
 import { CountUp } from '@/components/shared/CountUp';
+import { GuaranteeBanner } from './GuaranteeBanner';
 import { Icon } from './IconSprite';
 import type { LandingData } from '@/features/content/landing-data';
 import { formatINR } from '@/utils/money';
@@ -50,7 +51,8 @@ export function HeroSection({ data }: { data: LandingData }) {
               ⭐ Pro: only <span>{proLeft}</span> seats left
             </a>
           </div>
-          <div className="rv" style={{ ...d(4), display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="rv" style={{ ...d(4), display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <GuaranteeBanner className="mbg-hero" />
             <JoinButton className="btn btn-main btn-wide pulse" location="hero">
               Join Batch Now @ {basic ? formatINR(basic.amountPaise) : ''} →
             </JoinButton>
@@ -65,7 +67,7 @@ export function HeroSection({ data }: { data: LandingData }) {
             </span>
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
           {content.media.heroVideoUrl ? (
             <VideoEmbed
               className="ph video rv"

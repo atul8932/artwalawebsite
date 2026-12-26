@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { DocPage, PlainText, V } from '@/components/shared/DocPage';
+import Link from 'next/link';
+import { DocPage, PlainText } from '@/components/shared/DocPage';
 import { getSiteContentSafe } from '@/features/content/safe';
 import { whatsappHref } from '@/utils/phone';
 
@@ -13,6 +14,11 @@ export const metadata: Metadata = {
 export default async function RefundPolicyPage() {
   const c = await getSiteContentSafe();
   const b = c.business;
+  const officer = [b.grievanceOfficerName, b.grievanceOfficerEmail].filter(Boolean).join(', ');
+  const grievance = [
+    officer ? `Grievance Officer: ${officer}` : null,
+    b.registeredAddress ? `Registered address: ${b.registeredAddress}` : null,
+  ].filter(Boolean);
   return (
     <DocPage
       title="Refund & Cancellation Policy"
@@ -36,6 +42,10 @@ export default async function RefundPolicyPage() {
           </p>
           <h2>2. Kab full refund milega</h2>
           <ul>
+            <li>
+              <Link href="/money-back-guarantee">Money-Back Guarantee</Link> (sirf Basic plan) ki saari terms
+              poori hui hon.
+            </li>
             <li>Ek hi enrollment ke liye galti se duplicate payment ho gaya.</li>
             <li>
               Payment kat gaya par hum aapka seat confirm nahi kar paaye (jaise batch full ho gaya ya
@@ -57,7 +67,7 @@ export default async function RefundPolicyPage() {
           <h2>4. Refund kaise maange</h2>
           <p>
             Apna Enrollment ID / Razorpay Payment ID ke saath{' '}
-            <V value={b.supportEmail} label="support email" /> pe email karo
+            <a href={`mailto:${b.supportEmail}`}>{b.supportEmail}</a> pe email karo
             {whatsappHref(b.whatsappSupport ?? b.phone) ? (
               <>
                 {' '}
@@ -79,12 +89,12 @@ export default async function RefundPolicyPage() {
             Yeh policy Consumer Protection Act, 2019 aur applicable Indian law ke tahat aapke kisi bhi
             statutory right ko kam nahi karti.
           </p>
-          <h2>6. Grievance</h2>
-          <p>
-            Grievance Officer: <V value={b.grievanceOfficerName} label="name" />,{' '}
-            <V value={b.grievanceOfficerEmail} label="email" />. Registered address:{' '}
-            <V value={b.registeredAddress} label="registered address" />.
-          </p>
+          {grievance.length > 0 && (
+            <>
+              <h2>6. Grievance</h2>
+              <p>{grievance.join(' · ')}</p>
+            </>
+          )}
         </>
       )}
     </DocPage>

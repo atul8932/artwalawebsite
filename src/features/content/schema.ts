@@ -137,7 +137,7 @@ export const siteContentSchema = z.object({
       },
       {
         q: 'Kya refund milta hai?',
-        a: 'Digital course hai, isliye purchase ke baad refund nahi hota. Pehle free demo zaroor dekho.',
+        a: 'Haan, Basic plan par Money-Back Guarantee hai: 50% se kam improvement hua, to poori fee wapas. Terms lagu hain, Money-Back Guarantee page pe dekho.',
       },
       {
         q: 'Payment safe hai? Certificate milega?',

@@ -4,18 +4,9 @@ import type { SiteContent } from '@/features/content/schema';
 import { telHref, whatsappHref } from '@/utils/phone';
 
 /**
- * Business details come from /admin/content. Missing items are flagged in amber outside production
- * (as in the prototype) and omitted in production — never invented.
+ * Business details come from /admin/content. Missing items are simply left out — never invented.
  */
-export function Footer({
-  content,
-  showPlaceholders,
-  logoHref = '#top',
-}: {
-  content: SiteContent;
-  showPlaceholders: boolean;
-  logoHref?: string;
-}) {
+export function Footer({ content, logoHref = '#top' }: { content: SiteContent; logoHref?: string }) {
   const b = content.business;
   const waNumber = b.whatsappSupport ?? b.phone;
   const tel = telHref(b.phone);
@@ -24,11 +15,6 @@ export function Footer({
     b.legalName ? b.legalName : null,
     b.registeredAddress ? `Registered address: ${b.registeredAddress}` : null,
     b.gstin && content.tax.gstRegistered ? `GSTIN: ${b.gstin}` : null,
-  ].filter(Boolean) as string[];
-  const missing = [
-    !b.gstin ? 'GSTIN: [add]' : null,
-    !b.registeredAddress ? 'Registered address: [add]' : null,
-    !b.phone ? 'Phone: [add]' : null,
   ].filter(Boolean) as string[];
   return (
     <footer>
@@ -72,6 +58,9 @@ export function Footer({
               <Link href="/refund-policy">Refund Policy</Link>
             </li>
             <li>
+              <Link href="/money-back-guarantee">Money-Back Guarantee</Link>
+            </li>
+            <li>
               <Link href="/privacy-policy">Privacy Policy</Link>
             </li>
             <li>
@@ -82,7 +71,6 @@ export function Footer({
       </div>
       <div className="in foot-legal">
         {legal.length > 0 && <span>{legal.join(' · ')}</span>}
-        {showPlaceholders && missing.length > 0 && <span className="todo">{missing.join(' · ')}</span>}
         <span className="copy">
           © {new Date().getFullYear()} {b.brandName}. All rights reserved.
         </span>

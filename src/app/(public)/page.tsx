@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getLandingData } from '@/features/content/landing-data';
-import { showPlaceholders, siteUrl } from '@/config/site';
+import { siteUrl } from '@/config/site';
 import { formatINR } from '@/utils/money';
 import { IconSprite } from '@/components/landing/IconSprite';
 import { AnnouncementBar } from '@/components/landing/AnnouncementBar';
@@ -9,6 +9,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { SocialProof } from '@/components/landing/SocialProof';
 import { BeforeAfterSection } from '@/components/landing/BeforeAfterSection';
 import { DemoVideo } from '@/components/landing/DemoVideo';
+import { GuaranteeSection } from '@/components/landing/GuaranteeSection';
 import { TestimonialsSection } from '@/components/landing/TestimonialsSection';
 import { MasterpieceMarquee } from '@/components/landing/MasterpieceMarquee';
 import { CourseEligibility } from '@/components/landing/CourseEligibility';
@@ -58,7 +59,6 @@ export default async function HomePage() {
   const data = await getLandingData();
   const { batch, content } = data;
   const basic = batch.plans.BASIC;
-  const placeholders = showPlaceholders();
   const gstInvoice =
     content.tax.gstRegistered && Boolean(content.business.gstin) && content.tax.gstRatePercent != null;
 
@@ -72,6 +72,7 @@ export default async function HomePage() {
         <SocialProof content={content} />
         <BeforeAfterSection items={data.beforeAfter} />
         <DemoVideo content={content} />
+        <GuaranteeSection batch={batch} />
         <TestimonialsSection items={data.testimonials} content={content} />
         <MasterpieceMarquee items={data.masterpieces} />
         <CourseEligibility />
@@ -83,7 +84,7 @@ export default async function HomePage() {
         <FAQSection faqs={content.faqs} />
         <FinalCTA batch={batch} />
       </main>
-      <Footer content={content} showPlaceholders={placeholders} />
+      <Footer content={content} />
       <DemoNotificationToast />
       <StickyEnrollmentBar
         priceText={basic ? formatINR(basic.amountPaise) : ''}

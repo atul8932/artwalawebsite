@@ -1,4 +1,5 @@
 import { JoinButton } from '@/components/shared/JoinButton';
+import { GuaranteeBanner } from './GuaranteeBanner';
 import { JoinedCount, SeatsLeft } from './SeatCounters';
 import type { LandingData } from '@/features/content/landing-data';
 import { formatINR, perClassINR } from '@/utils/money';
@@ -33,13 +34,9 @@ export function PricingSection({ data }: { data: LandingData }) {
       <div className="in">
         <div className="sec-head">
           <span className="kicker">Join the batch now</span>
-          <h2 className="rv">
-            <span>{batch.label}</span> starts{' '}
-            <span className="date-pill">
-              {batch.startWeekday}, <span>{batch.startDateText}</span>
-            </span>
-          </h2>
+          <h2 className="sr-only">Pricing</h2>
         </div>
+        <GuaranteeBanner className="mbg-wide" />
         <div className="price-wrap">
           {basic && (
             <div className="pcard main rv">
