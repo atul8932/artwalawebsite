@@ -15,7 +15,7 @@ export function GuaranteeSection({ batch }: { batch: PublicBatch }) {
     ['💬', 'LIVE doubt classes, hafte mein 3 baar'],
   ];
   return (
-    <section className="band" id="guarantee">
+    <section className="tint" id="guarantee">
       <div className="in g-grid">
         <div className="sec-head g-head rv">
           <span className="kicker">100% Money-Back Guarantee*</span>

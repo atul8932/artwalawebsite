@@ -81,7 +81,7 @@ export function GuaranteeBanner({ className = '' }: { className?: string }) {
             ))}
             <m.span
               className="mbg-pct"
-              animate={play ? { scale: [1.5, 0.92, 1, 1.07, 1] } : { scale: 1 }}
+              animate={play ? { scale: [1.2, 0.94, 1, 1.07, 1] } : { scale: 1 }}
               transition={
                 play ? { duration: 2.4, times: [0, 0.18, 0.28, 0.64, 1], ease: 'easeInOut' } : { duration: 0 }
               }

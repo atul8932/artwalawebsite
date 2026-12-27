@@ -9,6 +9,7 @@ import { HeroSection } from '@/components/landing/HeroSection';
 import { SocialProof } from '@/components/landing/SocialProof';
 import { BeforeAfterSection } from '@/components/landing/BeforeAfterSection';
 import { DemoVideo } from '@/components/landing/DemoVideo';
+import { SeekhogeSection } from '@/components/landing/SeekhogeSection';
 import { GuaranteeSection } from '@/components/landing/GuaranteeSection';
 import { TestimonialsSection } from '@/components/landing/TestimonialsSection';
 import { MasterpieceMarquee } from '@/components/landing/MasterpieceMarquee';
@@ -72,9 +73,10 @@ export default async function HomePage() {
         <SocialProof content={content} />
         <BeforeAfterSection items={data.beforeAfter} />
         <DemoVideo content={content} />
+        <SeekhogeSection />
         <GuaranteeSection batch={batch} />
-        <TestimonialsSection items={data.testimonials} content={content} />
         <MasterpieceMarquee items={data.masterpieces} />
+        <TestimonialsSection items={data.testimonials} content={content} />
         <CourseEligibility />
         <HybridLearningSection />
         <CredibilitySection content={content} />
