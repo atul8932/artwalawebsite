@@ -39,7 +39,7 @@ export function HeroSection({ data }: { data: LandingData }) {
         <div className="copy">
           <span className="kicker rv">3-month guided portrait program</span>
           <h1 className="rv" style={d(1)}>
-            Sirf {batch.totalClasses} Classes mein <em>Zero se Realistic Portrait</em> 🎨
+            Sirf {batch.totalClasses} Classes mein <em>Zero&nbsp;se Realistic Portrait</em>&nbsp;🎨
           </h1>
           <div className="chips rv" style={d(2)}>
             <span className="chip">🎥 {batch.totalClasses} recorded + live classes</span>
@@ -50,6 +50,20 @@ export function HeroSection({ data }: { data: LandingData }) {
           </div>
           <div className="rv" style={d(3)}>
             <GuaranteeBanner className="mbg-hero" />
+          </div>
+          <div className="rv hero-cta" style={d(3)}>
+            <JoinButton className="btn btn-main btn-wide pulse" location="hero">
+              Join Batch Now @ {basic ? formatINR(basic.amountPaise) : ''} →
+            </JoinButton>
+            <span className="micro">
+              {list && basic ? (
+                <>
+                  <s>{formatINR(list)}</s> <b>{formatINR(basic.amountPaise)}</b> · Only for first{' '}
+                  {batch.totalCapacity} students ·{' '}
+                </>
+              ) : null}
+              ✓ UPI / Card &nbsp; ✓ Instant access
+            </span>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
@@ -68,20 +82,6 @@ export function HeroSection({ data }: { data: LandingData }) {
               {heroFallback}
             </div>
           )}
-          <div className="rv" style={{ ...d(3), display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <JoinButton className="btn btn-main btn-wide pulse" location="hero">
-              Join Batch Now @ {basic ? formatINR(basic.amountPaise) : ''} →
-            </JoinButton>
-            <span className="micro">
-              {list && basic ? (
-                <>
-                  <s>{formatINR(list)}</s> <b>{formatINR(basic.amountPaise)}</b> · Only for first{' '}
-                  {batch.totalCapacity} students ·{' '}
-                </>
-              ) : null}
-              ✓ UPI / Card &nbsp; ✓ Instant access
-            </span>
-          </div>
           <div className="social">
             <a
               className="sc pop"

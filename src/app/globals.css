@@ -583,3 +583,15 @@ input[aria-invalid="true"]{border-color:var(--no)}
 .skel-block { height: 120px; margin: 16px 0; }
 @keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* ---- Layout balance ---- */
+.hero h1{text-wrap:balance}
+.hero-cta{display:flex; flex-direction:column; gap:6px; text-align:center}
+/* A few testimonial videos sit in the middle instead of hugging the left edge (still scrolls when many). */
+.t-swipe > :first-child{margin-left:auto}
+.t-swipe > :last-child{margin-right:auto}
+.t-swipe:has(> :only-child) ~ .t-dots,.t-swipe:has(> :only-child) ~ .swipe-hint{display:none}
+/* Card rows: a short last row stretches to the full width instead of leaving a hole. */
+.verify,.fit{display:flex; flex-wrap:wrap}
+.verify > *{flex:1 1 180px}
+.fit > *{flex:1 1 300px}
